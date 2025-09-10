@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PawStay | Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <!-- Login Card -->
+  <div class="bg-white shadow-lg rounded-2xl w-full max-w-md p-8">
+    <div class="text-center mb-6">
+      <a href="index.html" class="text-3xl font-bold text-rose-600">Fuzzy Paw🐾</a>
+      <p class="text-gray-500 mt-2">Log in to your account</p>
+    </div>
+
+    <form action="index.html" method="POST" class="space-y-5">
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" id="email" name="email" required
+          class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-600 focus:outline-none"/>
+      </div>
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input type="password" id="password" name="password" required
+          class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-600 focus:outline-none"/>
+      </div>
+      <!-- Remember & Forgot -->
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" class="h-4 w-4 text-rose-600 border-gray-300 rounded">
+          <span class="text-gray-600">Remember me</span>
+        </label>
+        <a href="#" class="text-rose-600 hover:underline">Forgot password?</a>
+      </div>
+      <!-- Login Button -->
+      <button type="submit"
+        class="w-full bg-rose-600 text-white py-3 rounded-lg font-bold hover:bg-rose-600 transition">
+        Log In
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="flex items-center my-6">
+      <hr class="flex-grow border-gray-300">
+      <span class="mx-3 text-gray-400">or</span>
+      <hr class="flex-grow border-gray-300">
+    </div>
+
+    <!-- Social Login -->
+    <div class="flex flex-col space-y-3">
+      <button class="w-full flex items-center justify-center border border-gray-300 rounded-lg py-3 hover:bg-gray-50">
+        <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="h-5 w-5 mr-2"> Continue with Google
+      </button>
+      <button class="w-full flex items-center justify-center border border-gray-300 rounded-lg py-3 hover:bg-gray-50">
+        <img src="https://www.svgrepo.com/show/349568/facebook.svg" alt="Facebook" class="h-5 w-5 mr-2"> Continue with Facebook
+      </button>
+    </div>
+
+    <!-- Sign Up -->
+    <p class="text-center text-gray-600 text-sm mt-6">
+      Don’t have an account? 
+      <a href="signup.html" class="text-rose-600 font-medium hover:underline">Sign Up</a>
+    </p>
+  </div>
+
+</body>
+</html>
