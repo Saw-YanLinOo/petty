@@ -1,188 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Find the Perfect Stay for Your Pet</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts - Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f7f9fc;
-        }
-        .container {
-            max-width: 1200px;
-        }
-   
-    /* About Us Section */
-    #about {
-      background: #fdfdfd;
-      color: #333;
-      padding: 60px 20px;
-      text-align: center;
-    }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f7f9fc;
+      }
+      .container {
+        max-width: 1200px;
+      }
 
-    #about h2 {
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-      color: #2c3e50;
-      position: relative;
-    }
+      /* About Us Section */
+      #about {
+        background: #fdfdfd;
+        color: #333;
+        padding: 60px 20px;
+        text-align: center;
+      }
 
-    #about h2::after {
-      content: "";
-      display: block;
-      width: 60px;
-      height: 4px;
-      background: #78d01a;
-      margin: 10px auto 0;
-      border-radius: 2px;
-    }
-
-    #about p {
-      max-width: 800px;
-      margin: 10px auto 20px;
-      font-size: 1.1rem;
-      line-height: 1.6;
-      color: #414141;
-    }
-
-    #about .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      margin-top: 30px;
-    }
-
-    #about .card {
-      background: #ffffff;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    #about .card b {
-      display: block;
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-      color: #65bd51;
-    }
-
-    #about .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    @media (max-width: 768px) {
       #about h2 {
-        font-size: 2rem;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #2c3e50;
+        position: relative;
+      }
+
+      #about h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: #78d01a;
+        margin: 10px auto 0;
+        border-radius: 2px;
       }
 
       #about p {
-        font-size: 1rem;
+        max-width: 800px;
+        margin: 10px auto 20px;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #414141;
       }
-    }
-  </style>
 
-</head>
-<body class="text-gray-800">
+      #about .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
 
-        <!-- Featured Pet Hotels Section --> 
-        <section id="featured" class="py-12 md:py-16" onclick="">
-            <div class="container mx-auto px-6">
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Searched Hotels</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Featured Card 1 -->
-                    <a href="https://www.pethotelbangkok.com/gallery">
-                        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                        <img src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Pet Hotel" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
-                            <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
-                            <div class="flex items-center text-yellow-500 mb-2">
-                                <i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star-half-alt text-sm"></i>
-                                <span class="text-sm text-gray-500 ml-2">(4.5)</span>
-                            </div>
-                            <span class="text-green-600 font-bold">฿800 / night</span>
-                        </div>
-                    </div>
-                    </a>
-                     <a href="https://www.pethotelbangkok.com/gallery">
-                        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                        <img src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Pet Hotel" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
-                            <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
-                            <div class="flex items-center text-yellow-500 mb-2">
-                                <i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star-half-alt text-sm"></i>
-                                <span class="text-sm text-gray-500 ml-2">(4.5)</span>
-                            </div>
-                            <span class="text-green-600 font-bold">฿800 / night</span>
-                        </div>
-                    </div>
-                    </a> <a href="https://www.pethotelbangkok.com/gallery">
-                        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                        <img src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Pet Hotel" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
-                            <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
-                            <div class="flex items-center text-yellow-500 mb-2">
-                                <i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star-half-alt text-sm"></i>
-                                <span class="text-sm text-gray-500 ml-2">(4.5)</span>
-                            </div>
-                            <span class="text-green-600 font-bold">฿500 / night</span>
-                        </div>
-                    </div>
-                    </a> <a href="https://www.pethotelbangkok.com/gallery">
-                        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                        <img src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Pet Hotel" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
-                            <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
-                            <div class="flex items-center text-yellow-500 mb-2">
-                                <i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star-half-alt text-sm"></i>
-                                <span class="text-sm text-gray-500 ml-2">(4.5)</span>
-                            </div>
-                            <span class="text-green-600 font-bold">฿800 / night</span>
-                        </div>
-                    </div>
-                    </a>
-                    <!-- Featured Card 2 -->
-                    <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                        <img src="data:image/webp;base64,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" alt="Pet Hotel" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">Happy Tails Retreat</h3>
-                            <p class="text-gray-600 mb-4">Spacious yards and daily playtime.</p>
-                            <div class="flex items-center text-yellow-500 mb-2">
-                                <i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i>
-                                <span class="text-sm text-gray-500 ml-2">(5.0)</span>
-                            </div>
-                            <span class="text-green-600 font-bold">฿550 / night</span>
-                        </div>
-                    </div>
-                    <!-- Featured Card 3 -->
-                    <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-                        <img src="https://th.bing.com/th/id/R.0b557bae0b4843c8f03b0b79cceacab8?rik=v5Wcj%2b8OwFVmNA&pid=ImgRaw&r=0" alt="Pet Hotel" class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold mb-2">City Paws Inn</h3>
-                            <p class="text-gray-600 mb-4">Conveniently located with indoor play areas.</p>
-                            <div class="flex items-center text-yellow-500 mb-2">
-                                <i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star text-sm"></i><i class="fas fa-star-half-alt text-sm"></i><i class="far fa-star text-sm"></i>
-                                <span class="text-sm text-gray-500 ml-2">(3.5)</span>
-                            </div>
-                            <span class="text-green-600 font-bold">฿500 / night</span>
-                        </div>
-                    </div>
+      #about .card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      #about .card b {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+        color: #65bd51;
+      }
+
+      #about .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      @media (max-width: 768px) {
+        #about h2 {
+          font-size: 2rem;
+        }
+
+        #about p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <!-- Featured Pet Hotels Section -->
+    <section id="featured" class="py-12 md:py-16" onclick="">
+      <div class="container mx-auto px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+          Searched Hotels
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Featured Card 1 -->
+          <a href="https://www.pethotelbangkok.com/gallery">
+            <div
+              class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+            >
+              <img
+                src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Pet Hotel"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
+                <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
+                <div class="flex items-center text-yellow-500 mb-2">
+                  <i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star-half-alt text-sm"></i>
+                  <span class="text-sm text-gray-500 ml-2">(4.5)</span>
                 </div>
+                <span class="text-rose-500 font-bold">฿800 / night</span>
+              </div>
             </div>
-        </section>
-</body>
+          </a>
+          <a href="https://www.pethotelbangkok.com/gallery">
+            <div
+              class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+            >
+              <img
+                src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Pet Hotel"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
+                <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
+                <div class="flex items-center text-yellow-500 mb-2">
+                  <i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star-half-alt text-sm"></i>
+                  <span class="text-sm text-gray-500 ml-2">(4.5)</span>
+                </div>
+                <span class="text-rose-500 font-bold">฿800 / night</span>
+              </div>
+            </div>
+          </a>
+          <a href="https://www.pethotelbangkok.com/gallery">
+            <div
+              class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+            >
+              <img
+                src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Pet Hotel"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
+                <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
+                <div class="flex items-center text-yellow-500 mb-2">
+                  <i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star-half-alt text-sm"></i>
+                  <span class="text-sm text-gray-500 ml-2">(4.5)</span>
+                </div>
+                <span class="text-rose-500 font-bold">฿500 / night</span>
+              </div>
+            </div>
+          </a>
+          <a href="https://www.pethotelbangkok.com/gallery">
+            <div
+              class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+            >
+              <img
+                src="https://th.bing.com/th/id/OIP.ITHC7OSKLDWbZpdXn8uRtQHaE7?w=304&h=203&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+                alt="Pet Hotel"
+                class="w-full h-48 object-cover"
+              />
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">The Paw Palace</h3>
+                <p class="text-gray-600 mb-4">Luxury boarding and grooming.</p>
+                <div class="flex items-center text-yellow-500 mb-2">
+                  <i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star text-sm"></i
+                  ><i class="fas fa-star-half-alt text-sm"></i>
+                  <span class="text-sm text-gray-500 ml-2">(4.5)</span>
+                </div>
+                <span class="text-rose-500 font-bold">฿800 / night</span>
+              </div>
+            </div>
+          </a>
+          <!-- Featured Card 2 -->
+          <div
+            class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+          >
+            <img
+              src="data:image/webp;base64,UklGRs4oAABXRUJQVlA4IMIoAADQoACdASoHAeoAPp0+mUiloyIsLrP94YATiWQGcGawLt1hVu/W70m+R55nKPh/+f6PyRPbe+j/0/XJ/ZP9T6MnjAfAvzR/r3+0Huxf+H1w/6P1AP8V1Rn9h9Uf9t/Ts/cz4i/3d/ar2qv//havN/+N4e+k77TtlYQ/hvBnsvf4ngr8stRr2rvv+6+ZT7nffvQa+483/5X/W+wH38Hjjfif+p+wHwGf0T++/+j2jv9ryu/Yn/y9xfy4vZj+6XswfrY3VaS+mcP8/a3Ne0mCvt4an9AppKf9el+ke+DYgbddSViWgYLJHIxfRZ/UiOtn4Xk0xbLWg5/p/WK3lTjhXox1NIZeGK6prLQSvDmpeJXaVmPKRgMcj/Ta02zEt//6vNUGKM2lcmSCh00YetSn/8D4sVPuG8j8EVNFFzmyG6GjZ/rt4QvtwwpBJ+5S5oFkFStWhx6OzX05+qcDVVl2TwrjVZO6T0vy7XVA/pnQLZx5hTyRgeggOStV+13pJYQjbL0uxsSvu24YbgLXAzsaaoI4LfeteELzgqMHfvUDVIGYP623hDU1cFqWYYrL2YeMnQP1x/+yShG/d/ym2n4O7laDL/cfqyYsLBpH8AuoW101y3f12dB89FBtZOMhawAw3v0swOPWCWpq1728t7EsQjQbuslR32ihi3Z2D/tslIwPPk1UR5smXZrZfoo+t0NwrZp4i/o+VfhH5LGCWB/7GajMQlhMTwHOkwfAhCt9j+uQu/tMSLXDuEUTD2CRadDcxJD+KzW/ema6q+26HWMn7qSgDWfE01BO2Lx0Cbg6EmUhXeL01kHDlZED+hQCziMOzsmVcX8f/dnQ1nPzlT0kj9+4+3eVo9S0/vRehWHRplZh8Yr9LJn6KomrTchVH2zpwyKi4yYP8v8dRlq1GojAFJEYSGrkFB5Pj96tcJBe4/2cfubwMINRBfieN2lVirOp9DyO+E4AJbnQ/WctZY7PisA3AxNc5RIahqslRfP2loFxW/Ndpy9SUaTwEf8FwvKUBkHm9JEg+YFQpB1mjgX6Azg0CPhs0yjplrRB7+AJEyGsR8f3DvO+ll70rwEzm5vYsinDkamyqy1/TLfkJl0C5+5Vjxbxy4pJAimGEOwdmkyBJ3++y6kBVpe+0QuNa+wHybuh0FSgOnuD9w0y/q4WvqetwOhpVNq6xWQZp/B4IWiZWttqL1sHbyaKDFuEg0ZciC8Y7Oo/YTlYpkbC/sSJD/DA5DpXZ3akAprAuhVbTbPn+HWR2AfJGfslUSIKkxZpJ7Cv9H10FUoVklI7nGk+WAK7p8R3xsT3MUwrkQoKg1yR8EyEGcrsS/lDB6aDilpZ3pvzW8fM3v3Liu02Vup2uVA+ZqeprlhjdBgsixPtdUkkpKtp9YLRzuzrlA2reNHru2hIgRaeCstd8fyX6++JUTzVCA7F12zqR2II57I8ZHpSNVLhSTBI8AOOOU859zUrv/wyiwfBoNYKFp7jGTG90KTABDMEFI82RfcbECkk3uhOGqR/tFDwF5K2VNQPQ1BfAzAeuYNJ25ZjFnw7ZRolEalmc60P9r8+ehkNxfABfBqKmCt5wBItlQsFN0Xiv81mirPa8QsBGhyrKiSg5/mnlghW//YblEKWArk4doOV/tso4egxgHpe3/Okn/bw68/2AotpyNv5JugSb1xqVreaJsKD50YbEvWtBDq+ezv//DhpYkaWPFfHm07N7EtUzF1DFAD9bXFuyh8fy3sQLp0K5G94hVR5CTAG9Z2Y6UR340oAqUl0/zwsk7san7R446YPG/+U8IYmbN5km/TNvKZTb8kknWmfw1uudfo/8mT6vpPZnTglQB4UImc9I8BHm1zP98BSnds7wu0SEXNl5h8UjzOwZsma1d8+eZNU9ZiQ9MQp4/0X8C52Sg7hS6uVIUXsf8e+lvDepg82v/3Z1Z6iFeSFTxBAX7QN5xNfxCfY17VIDfN7BZSFHoyiyVqA91fZBV3AW3FtgIk3jd/zdmepQecZpwHI7UP77uM8Fv5NCI9QYYEzwXLNoB4JCaXpi5842W86Zp4oGxv/mYF/Yay47hskeSj1+wbca4gQrg65jyNGz/lsLd57Q9iqTPrJJUhqcJmgCLnQCYkqOhN4H7I33NIuxzEUW86A3c+TdDJExHmVCLemcxIRf7DRsoAc570CCEzrtw09H4UZbR+Dn6zwj7v+GutBBsjdvxBQYH4RWtffgqYz27UJAtWiIBbhbXLC7dwR/xYjcRiDXxeUG8KG2iLL6jvqyw9tVF5e/F0Kr4xvMtomXWRClZvnAWpJQP56FtfazWbJ99JXUX6R7Oct1sjmekd4TvoQ9XPPyqlQZPunhDEKkJX+b6Nop2UyIl5Fp2GzcRXiF6oywfr7rsYddR2Qb/SFb4nXbHYFtfR0jPz3PomAuU+Wo9oyk1moTZb64XmFSWWxEkprulxXeSkdkrQHFdVfgwSM9vX0m2n6wxiLLHvXK9e7TgIflkOBtyhKe5A2ultWN8VqovYb68C52CJUAcaPST3XQkwHZu22UEf7BNZ5e7e3lzsqdBP93Qto0sd3YOCixrmkfWrtHtrPhUhW6TkxUvE24Bb0t1ooZ+48Qj9f0HNEJaERpK+VgXqwDwNV06l3sk6vnmUdivR47I2UVaj+Vt8Wl8crjePXLt0+5EVmII7yfs2oPISTuz0SyL258Vo8+JnVdeMiaVzU82xG622k9KPL0eE5h+V7RQ1gVPga3WPgue0zephEubsw341iAzOfUWos7+Z/oy7Qi50wFWumJT2ruKQaTNEdgDce4fw/kQmNJ8i7SyYBgtvaDh7wfx033rJp086Sdw+o6Y00p6UjHdaIqf+Tv7fa2gYfwWHOEAtio8gNorvGuP8kTMhFem3dZHkxuqe/x5Q+HfC87y94kLdwsBt+HIxkMn1c/266/lPmaaRoHOiv2/YstkSuh3vwiWKaoWDRrY2I13zYDp/VZWW2JEd90RRccRXW8LH9tk72skF5P7tEimJrKdixardd0BG43a9yukKqs1MQ7pSQmuUkcpT4HGydcdGrspJ6/FCjgjU9mZm8ZmmVUPv48tLr8tk5sd8Jr69LM7IbGUY82M2dZswLBCFKf6qb7LmmlxgTTFeByyjePsghuHsO2T2bvLypxk4I4OXMdV7sIZtHyCe5RMdAlXJkOxzR8Ox//CyRSmmNiDeBm40wlwF9jYdw+yr0e2dpIEn6m2L2zRLkKbYO3U6NWfczsdfLLxVA5cGCVgu/y8DqZ1AoCnkJSEw9jLtywWVL7iCIgMOS/Tv1wOKrwrEtwgHHM1cKm0Sl+8D4KzthPfXsCblk12LKrfEakDqPtgENar+A7mWyGI/Dg8NhN243StFIPPBRh8Zi4whxjlxlWLbBkZoZoWB/LLr36DXuq7JThdquVILXetl6vDsBF6aYQJsU86e7MoHopiUNqlDCHeSzBKnE/BaWHjl9Hv7zfJ0c/mhaAiTG7YJsBxKii467L8QcwBsBQjnA6jip7i7GXixTzV6yVIfR4kuxXHP87mZAQGFNcFqD6LVZvZGeqOXsfSaOHpMFAfVU2NbFA5+AA7UN6mTjSaMEzbUWTI7wqnfENGfQVFKltMYto+yTRjAab2FY3Qr3KBLO31ivMUS0pF0gS4MUW4ztx5egjuuIaJKasWkgrm7zWT3X5jAfoiNjbuUiqz6EOha81j/gfC3+ldaV+chxOSF0t2LqfMPvTQZTa7l2nCwkhAL+i92ne608Vx6DYQyTdgES9fgg2L/G0th+P6y7AgV8a3itXcZ6ib3b1py+VsIhv9lj4fZx9sprzkedjvTJtlVucgcE3fBaopoKB6SevA/2rVO+XNYRxS+ceg+ZS/tJa02UQmLOcjEBhT9M6T+OG+GtqsHm6u3/Oe0khPVT0aLo51oHIuI3OkLGXnbvkvRi2zElADkw7orUyCrtDFjqKmn+pZk3zZ6VtdVYU4BitaQltyYYsZlU7HCiaoJZbwy5+W/tDBBYeCm7sMLPbeKyTgvbzRZqTwjn/qo/coeU0mPDav2go9oJ+pIinFJ4LxhXvBcR5O7p+PK/OmFrAwANnfLmW/+ir1Ok+G35ahpm42W63ZVPMrSVqkHKmDSECZHELNBF0YyD+bCYH86zVAiIEecTQmmDreomlD52oiGDb5oSgrdUhsX+0dh9sG5Wr5uQ/e4cqEVtNxvFhatD2g5K8Hdelnpq8Pwd4sK0cXmMGZ798y97Gts68xl0bGiGwLZ3buwftlgLo3VDnjcA0qwZSgdnXNWSszuflLnXUsaIkId7PjJRx1BgGKtPfpgCHJ4u5b6zq42LVVgk3K5Pt/7+HYoUyCUv2MfcmFDeAZ6p5Ef+bUBQeJWuihX/wUtNWeUtJVhvwwNqM7lRm+09duLCvlCb5xAC01e67Yoo2AU+qtMYKw5CbCRwjLvQvbyglBZCAdoTIdCx5j1TB90dKFTD07vq/YP5ln3npYSxe/1JV6GKHvac5gqczqzP0bu1WqVy3fIuNV7QdoKsrHO+Cl0ZN7hW1YiJ+3/zpnGg0piRNWaybtZn2/uta6VsG/XxKw8levTk5BfSxNqbyxpHYLgcr7Kj45FKoBouVNARl0nWYeePJgewalEqkgR/KQPRxa/BPy2sGlCqGbnJeGOMOTO7vGMOjpbZgXIq3sr2mwGnzB3jDxrsrgaYVRLgoekbJ0stIpukbDFZihQR1MUbgJvARhqYa/ujheIo/fgimstx47eTP/bAzNpSven6IdPj/ovQ/MPW7DnNhDpgpfQgjIp+8lR5X5TezNeBskAWw1GQe7fJJ4a9sd7tM97WGo1tqxUsBy481CGdE0TT29Pe3eq2nish7nmovu61S0DgvIdpVdlhOYUFAYrduYnjlxxSEFSSk8BdnSkq8ZlEQ1N0MnyI257Qx0Ty/YHAtcLKt/4FEGLr2XcoxuJhNfBjBAMcVSUvcBfbxiK+HVmKyCvZ4ZLkqOceaZBCiBVk43Dyg+DAaUF6/fYh3Gp4Iwvdjd3zFEZJUr1oDKGfbBQE1kyyn7YDox374/Zg1vspYELmtv0QKGBV5dFbEvjv5HIIuXCdEsy9LXzG2+qsYcXeASetnX/HKxvLByjcIYBI/jT4k7nTp/bPjYPu/8JIfDKt9nYIf2lraTIM1Ll8gYpTPHn+e8qMC4vOdJpMj3n0qskpTEgxKpCqQ3y9UiqyHqJTIy4L7P59/ruY8xXOmN6mDVZlOGRIGaxlI1inx+xDyRAvUHz+y1c/pnI+SZC2LST31FBG46TtauJOiyJufHmAIalokPQsaKQn1d3UcHYoBD+IY6ruO4dQ+vGhI/jf4NCTqoxSvDmlzvlvZLQ+yGY7ynfX+zkc/ZEeow+rTAcsxmnYkSAu7L2adaCJPQvGB7cYz0lgm6prlXKb9o6WAOWcq3LintSKHFQv1rjXk9nY+k1c1lglEjaevsiRUP2CVs5HwW11Ea5s/B2+eUys+edYVXL8oFIvKt1XO6bHiv+XUgU5cJPt5VsNGV/m18jf6K4mhCyLUbQYVIHAzklcDKs48QkebK+mGWDIhGm0jOxvOKS/HCizCIoW9WDzCrbbnJP1/+xGdbr0RFYfHNjV8d7/dhC8XFTACzPhOt8FI4YSL3EnvgMZW4jB6jGSYZZQNPGRPJmrqHLn6l6B64K/KH6sRyuzpHk8qWQxtBtMF9NEMQM6UkSVoMaR0JhJDYQ4EuCiEtWAzKln3od15zZm2wS94xnSSlCQxty3RlM76dCKbpDl/8AA7EH5WW4tPeF3aqTPx2hm7A//kWrFbj6WkRzgvy6LPFmmtto3HYCU7/Jw6q2IRkkB3nlXH9DHNkCRBTqIWxJqm85Py/mtOpg3ktqYoR8/cpk875bkA9Aysd9n19bubpNXHVQxgp6iMEvboVJXHCBSvxSHcwWtUHE8hgPqCaE4GeyK+rVekZrArmqEKZIt3EzCxR7AA+TGEPxmWXYE6Ufx90v7Xvf3ch34HNfJE+pQWMpAbxfW4vE38PGFX5zamoxWF5+4Y9nM/Zaz6iUlO2++QQdZ7DpVPHBlcQUHxBQiKhwdS+Th+gNHT7rOU60E6+uf5qXLfmDNKJOx/gh4XJdP3tMiArHnwzVuDMfK8TmiSfmxGQd13YZUwf2NLxVS2sq70+mRlC5G3hJgzpO5r2YNopC4MNJWO5wK93L2NqGeq4av92t0rxD2Cna/HAM3Ib0dhpBfUCffSiyUEJvBVcD4H2d6AUbX/dx/fsjjacSmu2sv7/gl1mcIWz5sVJp2L58LZCsZ01E8MCLQkGj7Q5wANqXUfRamGlPLTQIEVR5ezbe3fyTXeAEY/f0DWn7SZceRiONCWq69YUdXcPvDrzpNziTthMjRFS61XL4rh1sj+KCSCHK8JEwCeuHLpbALLPKFrtdJCOtIvvcCthovuOXjy1CjOapOU5V+baHadBWOtDVPbBByWvxcAYoeFj1WRKJzwfzTFX7f0pb65nSfKu6pknG6orEgJwGHg91FhG3dJSc7tW5VyueZ5yTlGRlS0LQIOKv+TPJTTSSFZCKbPoCLONvQcExDUL/CkP8WRIl/zDd97AXmb5THH/7A36yOiDzw26dpoqM9n453jZW4McrXAYQs1wi+Lrs+l+Jzf+0K8uwl5IWcpHqpQT7YPMwoThfL3K5EsDly9g64GNb7TwNy60sKg64tD+QB7b7rN6vnnjjzg9PpODvXMjqSSGUd1816EOXb/SR0Abh8VddoWyLse74WqU2bRzXRVmxuD1NaNMMBJVps7azHDNttD8smxl3Dwvc15EhW21PhZMqeH40Vs0NVPIj/VGGyMQrHIeQR/oTsdagdXdsgupLKyvjE+uYt8f4GjAmrjEydAuXMr9wb1Nj1q5ZrB1YTq/bTMqHGk0x4gasbbQsaEufZ87A7Y8Urh9gtmnXgrxwsP69Zo3vhDCwC8l5rLtmvq0OmcGqS3+c1i0JFnhQZUUC1aAW036dHHku5Gn2oSfnS5RcyqrmHerC2ntDV9EBKCAkcWCacH7hHUfi9b0zuGz/1XpZIdGdK5a6e8XRHCd3vWCoXPnICEmaAgYjFENujWZT5Lv8Ks6He61TRPs/O/xtlAJn7ZN8RaQTAOojcLMCDdii9lth/Vq80hWushRK3QQePZYC4y1afRNvAgSihS3O6BAR9rp5fa20xXmdJ1v02Ku6745pXUnJ8Plrb1CJ3yA6HVdXpwqP7YItrW8mBQjHbnyem4/oZ/gI1jaYQYxxDn8SqBROqMNID19QzilzVZlUdPvFWBNsjkLHgrLOZJSL1D8Op0TKf6b5tuHXctzI8cd8MYUNZ8CalVJ2ocYpdhiOy9ISUmfAXWTR+IHCFnMa/3eHGzibuUThqxvp4rBjN46xFFiXkeyU3uf/PJNR3dOyhF8M2ZMQFtO/qWdod27kwY9h/piK4WLqdbgHC1moBglKzVOin/LclBVzXfuXlg74vC6u5/QxdqRJ0kvvKuwP/+2MPloQpa+wJrbzaefYgZaw1mZMfNzH3mwnEAwrG0oQdVHV3gJAUk+ZEixUNmb8T6OVCThrlDmwg0cT8Im53rUv3IV+Iu+8EYNSGEXS+9BB9n3dbMboifze/g+nDwTOKMc4rWv811usiLIWpslt6ziCh5t52L0G3MJNkmKty+rluL+ZxTDu0sS81+TzFEw9BxJGMZxxRLD/moX25PfPlQ0E4wvXtHNOKkvB4clTlnVeH+SVf7Cqt1X53R9lUhHRz3nkV6bmjJDuyOvF+rgyAEW/sdKf21owpsR97TshfO1OCJRwwnDQ3U0p4dXq+5QLZaPUghcXUToTqiJBnuyI+9KM2PE79l3jG1OTW8jO/CKJT4Oh0AuBL56kk3wZKiXsFhdmwTGpaybZkMVE35bItLmPnAZSoO8xeGLB1ymAOiO/WD+HLHHvRuMTxcpMxKOtWY+8jqVuRLcwCVP3+wVyTCmWQu+z/Ub175uwvwIJCKAYNq3i1KJs+jH629Bzo2FdrO0xdJtu4aJwZGe32hn29vwVB7XtknsukBKYYGSSxu8BSioxnmyEl7aXMGidvWw/5avYXmLhvz5iS6sGIGVsXeFihi4w62CSd6ulQOBt6jRAzxSlh4rADOgKDkfPyvlMBth/AW+UlAqWDPSabVR1tkpUbPp+GNyn0e9AvgqTHTlWiYAyPpfVtOFLR84wyOYWwgctgBh2POsL/EzFUS2hdlE+lyi+ICQ05Xt82tw4qAzVamsZHZeI758gpwOVmebF9kRfLr6Z05GlB1hvJM/Hl8t2qCFVll+LnUsXvvn6u16nEkItqfAapwBZbp5WTZoX0seGbpsx4LxKE4vuikXRq8fT3D0r8HAHbmmE/EE1a4XXjnmFue78dNzSH7vqfTjMYdI4Cljg8/BtQhUeOgzLuS4cwXbFtXVzUD96070nALw78BX1O0IHDMooHWJMJGObaQcAwbd72PNsJMMWLGdDl5ie+vw8zkg26hUF4DOArIP9zwn2dn05T5d8SyUPHhBlZXdqpe11YZBIb2sH2wqsgWtsOiPaJJxnOkKpEn+TqhRKTOAGLbuCcKbOntZ2sVB+3aA99m+7VZdEoElfGDmN0lQ9Wg/ck1Pb0N9+mIiqLq6v+LZxBC6TSctj541mi3J8IRr4+DvMFoMMP3Cv24VKR4FEohg/zBXVBoFMqUvgGgrK+8D4i8DoxWU/dwbP6MgL92r9XgikOXRo0NHb1vlh3/31M7zMY+GH8FZeJ6Y3S/yZ+oO7zomHzkZ3OzswFh03yADzFW7/rHqtVuFgFyMKoi6jjN8cG9wN6/i88Jmmh8JXeaSclFofetHCoBdGnTlvw4V8BsSMmMjpKttwJu4BLHEDbUyiLjNH3i/nP8QR9BRdSygVCq9q6LL4HtGd3Q+QTyu+f2lwrj5x/87B7n2xlm3rAvmsMxpCSSTnVfZuAWe5LO8ZMcVaPpPxd9HUVEPsSnVYtOB3F25fUJaJADaFG4+Tc7q1aQEQv94EGJN30P8DScKTOnoj6w4KEtdYi88OgCp0K9mfklNNzVVkptk2NXgp7jJkHdp8ZIKB/b/ZHNlMWO5SHoSTB6UM1SKmhPWTfsGdfKtynPaoAjbJb/rFVNfume0z0OVYc4eSl186BsY/fxmljtu1ePDoqmnKBY2joyQvPMWLP6z5PwRYDBqsRKtMgPluQY9aqFc2D8DQ4xSQMY42RdjmV2YrQoxv1NK01lDSv40ychyYK37RbJc3EhJZvCutHNJBnHRv2er9tiEntQmFKZtO6X5Da7Lwxe3ehm23qeUw2bTdNOglx20HvSYJUXyhKm4+yJyIlEI1/E4ooim1cUuSe4eETJzkol+1WP/1v/Em49+zlovMkFrp7mB8NTi99IukADbgvLpae2+dbxkzQejD01ajJ/Dh/7pkCUnzFychqFe+39Qcklx4Iw4/3nRmGZo75j2m40dWGZg+wP/x/DrAztuN7DmaA49Weqe2SM/6PqOFH8YMN4EmVXnKewW8n+EXyfBqdLi0oTEevGESGMSnu7uad4oSPSLcJJw5ylbtyQY1TnECM4hz5P6nvkXQejhSwZPsmn3MzNaPjAD54yVpN8vE0h10qjN3FJ3540+0aCgvDkoqaJaytA842GiD1XFuu6wQfDkZT+BVKYTp656fknJzWEZFuaG77SPEGfDd3kFbBKr5w7rVlSZWVPXNnHO21UpuV+p46pn1iqVzjwcXa1h2hbD4BgYYaL1icKWFukAjrmGg3uBV5UjxwnDHj5TjdAjetcd7VGQXYBo8pnxq34M834e4nzyH8OmIhGen2zPXBTgCO0UP/ygO8aw8XvLVM+9n2X+TdwLa8A5Sd7XQXR7nNoW5IfVkHwrMIlYkDbSdJjtNP1ZLxj5aVHQ1YCdVbgbYjYxZZx5MJWR5Nv9O3c3V4Pri+KmwABV5lnxFG1CiWf+lIFs6Hj+36xe5Eq9ClYB+Il36CQTp5ykBLhrjo2nwB3tR8Rj10KwGZnNd4p9dxTKGnscEsCu7rw8rmi2mruIvq+pqPNg+nAq4MbM64/mouFLDhi965Vohm5ZwgD63LdYbWxyFikMW7QacsQQxVrxFdJMOvGlz0qPs5lWXHcP8cwcM+egHTxDnc92dbXT9x+JBjOOcFUOf6hm3rukmSXJq2lWoTzmiS9Wn3K+09wuC7wRiTgvaf7f4SIDwc7sqoME/RaBvjDUGW5kEMMdBKedvvFw+wRRKDsAsvGqCYPV3u+QN/hRC5sXogl1LeYQbyaxCsRv5rbJpEsUvBLdd5FXbwkxfxPU7fIuCIT52+rKZQVfAlh+CxGpDUOKpC0kUTDgo5Qpet4Dwee7XJWFjFYnMp1kJPDtHlbggbv6dBl7xp8zHcwW5L9WYFNsqYYMgNTjb426uZUEVc6wXfsCcTjLtTqaIyHCObbdFOu1shz9Km/QY+1aX00wRVPetGF4FF30RaWndAmam2AI9n0nlPTokp1SGrfK1aQoq6iiTgCia7CDV9wSjVrxNwXeGR4nA3ShhUtOWQIF0rK5III0JVF94PXC3OHGZ7zH3MkKAVSPH34k4Yq0vUf0WPX0K4pd2PhT6eInJYm+qlhvi7LcDM7CH2f+0uM9swL+DFUdfjAQ54OfHnDAGc7QcEeR8D5cjHAu4ZEtrOuomuPC1BP1R9gkcEqjFnOd3mjOTH7neVwjaJ06NZd0q1KrrzcVm1031Ams31cY+WrZv6WAv1obIhmgclydg/XVSyCY9d9hscR5cJ66uYySmOf9pYU3TykKiufilHL8fO+GOe6OT59IXo3w5c4uXw/p2ktXoOGMpSaZWH3VgXXcAimjSYjygnP5yyCdft0Xco6jaFuSce2Krx2kUPK5lx0iwETRwxmlXYBXxcRRuL2RPRj7MuQmnVqOfWgYE9E9WTaDgF5RpWBb3ypgBFfRFaA1LPrSUcBR66G/1Gmbd8wWlGybijlJGz98D0u42Ojekfo2bQCW+4pHNo8AodMROFtQT8WHA1/JXu59gXbuUxthVa2tA4vfcbj8v5LsBvc6FB9aeuVhrAbkZNBcWKxDK1M3I1TCQYMvsYyk7WQnY3hOU1KaaWInvR1Lj+n5dal3f/v6/5IZcxS56LWlzooRf/g3lGSC5yTDRwKy2aFuUg0stmzK8h5SgBeUjADytmZmLq+d8rKYvx/IuDCFPfbNV67N8bVQsf8D5LoemZKVREa9GpLDVnVhAnuVke0E3XdIGphCKq45v+jGOG4QNRkXjiIURFG+6OZwOZYjInABQ/VOY3qZ4+9QnBQfp+NstOJdy/Z1rSYQPhVKvMJuUJBctJl3od46L3eq5ZC5r3omNUi5MzrHa+zmXJQ6QamS8PuE7gslk8jUSJHlditoIrSKw+QvPI4Y/XOAobiemGnnHJ46E7ViouZ9rQxA/KpcqO8Y1Nsbn+28oaEAKYkrRMI48loBriZPwHjop82nIUioNvAG6y8tK469XM1+GclMQ8eKYi4ou09wmx1AONee3ZmgppRV1xH+k1ajdjbW/Mo+yHgBL+mEEV2dHB4pN4bGT5m9RE2x19WZjIrcAFL7VY8kKsOIOaws6xLFkmki64IwsWhS/RFCpqVECxPZlV9NEwK8a59ED+T3OSZK5dgkV1TbqRiuQVN6ZQ243brNqpgwEyxlklvGLHHG4/NRqiS6t+sdFVIq7EDPabt9TBT1N/puV7P2QND3UPQYJ7jaz1tNVC8JZi4Yu0Iw/Srt5JzJhkl/cXHUaxpygxx/XqRunedMKZauj3AlVWPiidZoEx6ffQzvqk9nHv39cyiPyuDIDAtWvhPToxfBPhzCnf9cgbYsjrEk9bCH73Elh46oVstfzVTUDPCBcOqbHWO35NrowwyaIY4NF60fH2Vjej9EB60PkXCvZ6a3NgBK+wuUy2WryJvs7HS5Sivour4tOmtdCy2M10mEdvgfxDAESoMY//TEzLhNmY2+18Vh2VqQ9HevL7bOjTleuAW7kCC1D41kM0opz1lmZRdGNG9oXEZWruUTIdV0qTPSUQ5vhh/HkG0r5xbtHj39DjA90gBu1SL6ObkGL2CzoVmLZ+qRf6rOJZnUY/Yxl+TwT7SA9Xlubil+FkpoKpgWrZRK3CrovS0sGZftvm3tQnpU8AG2XxIGp5b8+kXuFLVDYkse+xwGZXA+dchJK479s0YHxH8goOLE9M9J7HZXakpabFSw//6d+4aN5v6aVbnsHTrIkGVEzQXThz2jQPs2cx0idztEMOR4Pp1rdRhgPWE1+taL8F3YeF5PfJbgT3Nn0cUXD1X2BEKtgZgkWfbS4CMDyny9m4xF6JPBxjC3bW7yl4JOc2FwQIWJUNqAZQbMHqy8FXZB+XM7qfm4OJT5AUSk4QOKkM1U9+8AQU30WnqkuvUUiU72BIRv6hISMEMJqvzP5f261lKMtzmH3vXLCMkju7PC1nifXapM0WDjKTswLsMaYmq+s1ENhhFfkxhKVQ2e9Uxz5IewyUIpot7x6Mho0rxcCaB1ZyV2dGXaMlqPVQO1dic/jyO7qO3GyBqL7nOHVTQ1GM7ys/w/HzBnerrD5Xe7CE86Ixq3IOV6TDY0Z3jF2D8G6wUBfrlrWJZHkFo7Sn7Dm5cd1pf7qlJvCslSnzVEVevUSQ8BqyqJl+w9gU5266I8Na06qchhZPmves8mlv9KycVxFsNiBPnV3Cvx6JAO+BAx6kNUmDKLz7HyYzcPlSkCerj9HHSlwTWPg4HYMejciS2ixOgiM4HXCNkADzQtAWE3H6uHUu5QvMHqCj2uVlNjiBjAs1+WDEw4T5Lq3KuTYXcWgSQPGuaUJxsaBYpiUwwuLUE91eRNw3te13HVCsgPPHDACOwXC4DNqQAVL6uOptijj8HWczJAJSbKyjRoNjKm+1MiQrkXUXVJsUFDPqj+YMJK/Z99WY0c23g5la5qM6Wn47bpq+Txn9Y8FhX4vDS5oz6w6qO1REypvq+PuQ8JH5DPixOBNBf5E8HTnne+Mnjq0+HqbCbXgGUzGI1uCHvrNTcP5dnD5J3K5klGYVvlpmgJyhmeERYHabMDX4PXGIfM3GpJPABxcyWyD5TsyGF4CPVjSnaTMyJB02NR6JCMR3GiCEsrNqT2g+314s1Du+ELvLTDxoPLLUbsgRr/pRB+qut+6wWbb0gqYAxlhZJYAL98FkHb1XL4CWSgpmsBk2Wq6uPUcAILBaY2I1caLYsR+kl6GKuO2y3NP4kKwBetBCn0vfBJfuTLk3hQ/ANq+Zs0pYIVzC5VtUh8CknoisY21Pgg9t3RBAWZCYuw/JSXQEBDpK2DLwEI5Kydc/9ID8qKsvY48I7oWVfj/zx8sWKjv917F9/ceV7rtRU4gHSAg6W7hp39+pHYuH2Cc1x032C1tJmVu8NQ+pxWsf7SwEpZcUxBoP3xxX7SGULq6QQMJDBdAAPYenfu/HH6puP4p401KT/LPyViSnX74HtG/lROuekshAp0F8iLl5du2UIUkHOgwXnM7WXZz6Ck58EccWqc+zzOTzBEBBK7eK5GVC7yuFJbOGy/tXmq9xD6tTIC8Jqhca8N0hLGyqAqLT9eK12jMb9SQDjYavfypol/b4CCughHPO+1hu9rQ7/noUoGVEAhCpV0MBFs+mAw6DLoHmn+bv+2DbzuWDQrNkxphVgcnSK2/w0qZ9AgaT9tLt9cZAJl9+yujA6t/2o1B94DSBn9j2PquCYPCaIoCXndt0kYlk2RSgKAsQwKhDxcm9ILb7bcdgDvNIQIspA5qDo27Q4MMHnsecYA7hCs7onGD8wBMEiesOCvzPac0cK/cPlnrvlJYJag7JJsWJbVp75o89B1+F37U/7xiUqYGsfPBeeSRGuXaF9bJsYU+mAH50DH64Waca3/wp/8/MtlWeXBN85/Lrb13kf2y1vGcFlV42nHsbIcEJlnQAAAAAAAAAAAA="
+              alt="Pet Hotel"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Happy Tails Retreat</h3>
+              <p class="text-gray-600 mb-4">
+                Spacious yards and daily playtime.
+              </p>
+              <div class="flex items-center text-yellow-500 mb-2">
+                <i class="fas fa-star text-sm"></i
+                ><i class="fas fa-star text-sm"></i
+                ><i class="fas fa-star text-sm"></i
+                ><i class="fas fa-star text-sm"></i
+                ><i class="fas fa-star text-sm"></i>
+                <span class="text-sm text-gray-500 ml-2">(5.0)</span>
+              </div>
+              <span class="text-rose-500 font-bold">฿550 / night</span>
+            </div>
+          </div>
+          <!-- Featured Card 3 -->
+          <div
+            class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
+          >
+            <img
+              src="https://th.bing.com/th/id/R.0b557bae0b4843c8f03b0b79cceacab8?rik=v5Wcj%2b8OwFVmNA&pid=ImgRaw&r=0"
+              alt="Pet Hotel"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">City Paws Inn</h3>
+              <p class="text-gray-600 mb-4">
+                Conveniently located with indoor play areas.
+              </p>
+              <div class="flex items-center text-yellow-500 mb-2">
+                <i class="fas fa-star text-sm"></i
+                ><i class="fas fa-star text-sm"></i
+                ><i class="fas fa-star text-sm"></i
+                ><i class="fas fa-star-half-alt text-sm"></i
+                ><i class="far fa-star text-sm"></i>
+                <span class="text-sm text-gray-500 ml-2">(3.5)</span>
+              </div>
+              <span class="text-rose-500 font-bold">฿500 / night</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
 </html>
