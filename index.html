@@ -1,554 +1,958 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fuzzy Paws Pet Delivery Services</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts for 'Inter' -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    
-    <style>
-        /* Custom styles to ensure 'Inter' font is used throughout */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Custom hover effect for services */
-        .service-card:hover .icon-box {
-            transform: scale(1.1);
-            background-color: #f472b6; /* Tailwind's rose-400 */
-        }
-        /* Page transition animation */
-        .page {
-            animation: fadeIn 0.5s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        .hidden {
-            display: none;
-        }
-        /* New animation for a subtle pulse and fade-in effect on the banner */
-        @keyframes pulse-fade {
-            0%, 100% {
-                opacity: 0.5;
-                transform: scale(0.98);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-        .animate-pulse-fade {
-            animation: pulse-fade 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        /* New hero section layout adjustments for the new design */
-        #home-hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 5rem;
-        }
-        @media (min-width: 768px) {
-            #home-hero {
-                flex-direction: row;
-                align-items: flex-start;
-                justify-content: space-between;
-                min-height: 80vh;
-                padding-top: 0;
-            }
-        }
-    </style>
-</head>
-<body class="bg-yellow-50 text-gray-800 leading-relaxed overflow-x-hidden">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
 
+    <style>
+      /* Custom styles to ensure 'Inter' font is used throughout */
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      /* Custom hover effect for services */
+      .service-card:hover .icon-box {
+        transform: scale(1.1);
+        background-color: #f472b6; /* Tailwind's rose-400 */
+      }
+      /* Page transition animation */
+      .page {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .hidden {
+        display: none;
+      }
+      /* New animation for a subtle pulse and fade-in effect on the banner */
+      @keyframes pulse-fade {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: scale(0.98);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .animate-pulse-fade {
+        animation: pulse-fade 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      /* New hero section layout adjustments for the new design */
+      #home-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 5rem;
+      }
+      @media (min-width: 768px) {
+        #home-hero {
+          flex-direction: row;
+          align-items: flex-start;
+          justify-content: space-between;
+          min-height: 80vh;
+          padding-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-yellow-50 text-gray-800 leading-relaxed overflow-x-hidden">
     <!-- Header & Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-md shadow-md">
-        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="#" class="text-xl md:text-2xl font-bold tracking-wider text-rose-500">Fuzzy Paws🐾</a>
-              <!-- Search Bar -->
-            <div class="hidden md:flex flex-1 justify-center px-6">
-                    <form id="searchForm" action="search.html" method="GET"  class="w-full max-w-md flex">
-                        <input 
-                            type="text" 
-                            id="searchInput"
-                            placeholder="Search..."
-                            class="w-full px-4 py-2 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-rose-400"
-                        >
-                        <button 
-                            type="submit"
-                            class="bg-rose-500 text-white px-4 py-2 rounded-r-lg hover:bg-rose-600 transition duration-300"
-                        >
-                            ⌕
-                        </button>
-                </form>
-            </div>
-            <ul class="hidden md:flex space-x-8 text-sm font-medium flex justify-between items-center">
-                <li><a href="#" data-page="home" class="nav-link hover:text-rose-500 transition duration-300">Home</a></li>
-                <!-- The "Services" link now points to the new section on the home page -->
-                <li><a href="#" data-page="home-services" class="nav-link hover:text-rose-500 transition duration-300">Services</a></li>
-                <li><a href="#" data-page="hotels" class="nav-link hover:text-rose-500 transition duration-300">Hotels</a></li>
-                <li><a href="#" data-page="loyal-promo" class="nav-link hover:text-rose-500 transition duration-300">Loyalty Program</a></li>
-                <li><a href="#" data-page="bookings" class="nav-link hover:text-rose-500 transition duration-300">Bookings</a></li>
-                <li><a href="#" data-page="about" class="nav-link hover:text-rose-500 transition duration-300">About Us</a></li>
-                <li><a href="#" data-page="contact" class="nav-link hover:text-rose-500 transition duration-300">Contact</a></li>
-                <a href="login.html" class="bg-gray-200 text-white px-4 py-2 rounded-lg font-medium bg-rose-600">Log In</a>
-            </ul>
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden text-gray-800 focus:outline-none">
-                <i class="fas fa-bars text-xl"></i>
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-md shadow-md"
+    >
+      <nav
+        class="container mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <a
+          href="#"
+          class="text-xl md:text-2xl font-bold tracking-wider text-rose-500"
+          >Fuzzy Paws🐾</a
+        >
+        <!-- Search Bar -->
+        <div class="hidden md:flex flex-1 justify-center px-6">
+          <form
+            id="searchForm"
+            action="search.html"
+            method="GET"
+            class="w-full max-w-md flex"
+          >
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search..."
+              class="w-full px-4 py-2 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-rose-400"
+            />
+            <button
+              type="submit"
+              class="bg-rose-500 text-white px-4 py-2 rounded-r-lg hover:bg-rose-600 transition duration-300"
+            >
+              ⌕
             </button>
-        </nav>
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="hidden md:hidden fixed inset-0 bg-white/90 backdrop-blur-sm z-40 flex flex-col items-center justify-center space-y-8">
-            <button id="close-menu-button" class="absolute top-4 right-4 text-gray-800 text-3xl">&times;</button>
-            <a href="#" data-page="home" class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300">Home</a>
-            <a href="#" data-page="home-services" class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300">Services</a>
-            <a href="#" data-page="hotels" class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300">Hotels</a>
-            <a href="#" data-page="loyal-promo" class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300">Loyalty Program</a>
-            <a href="#" data-page="bookings" class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300">Bookings</a>
-            <a href="#" data-page="about" class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300">About Us</a>
-            <a href="#" data-page="contact" class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300">Contact</a>
-            <a href="login.html" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-rose-600">Log In</a>
+          </form>
         </div>
+        <ul
+          class="hidden md:flex space-x-8 text-sm font-medium flex justify-between items-center"
+        >
+          <li>
+            <a
+              href="#"
+              data-page="home"
+              class="nav-link hover:text-rose-500 transition duration-300"
+              >Home</a
+            >
+          </li>
+          <!-- The "Services" link now points to the new section on the home page -->
+          <li>
+            <a
+              href="#"
+              data-page="home-services"
+              class="nav-link hover:text-rose-500 transition duration-300"
+              >Services</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="hotels"
+              class="nav-link hover:text-rose-500 transition duration-300"
+              >Hotels</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="loyal-promo"
+              class="nav-link hover:text-rose-500 transition duration-300"
+              >Loyalty Program</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="bookings"
+              class="nav-link hover:text-rose-500 transition duration-300"
+              >Bookings</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="about"
+              class="nav-link hover:text-rose-500 transition duration-300"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              data-page="contact"
+              class="nav-link hover:text-rose-500 transition duration-300"
+              >Contact</a
+            >
+          </li>
+          <a
+            href="login.html"
+            class="bg-gray-200 text-white px-4 py-2 rounded-lg font-medium bg-rose-600"
+            >Log In</a
+          >
+        </ul>
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-gray-800 focus:outline-none"
+        >
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </nav>
+      <!-- Mobile Menu Overlay -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden fixed inset-0 bg-white/90 backdrop-blur-sm z-40 flex flex-col items-center justify-center space-y-8"
+      >
+        <button
+          id="close-menu-button"
+          class="absolute top-4 right-4 text-gray-800 text-3xl"
+        >
+          &times;
+        </button>
+        <a
+          href="#"
+          data-page="home"
+          class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300"
+          >Home</a
+        >
+        <a
+          href="#"
+          data-page="home-services"
+          class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300"
+          >Services</a
+        >
+        <a
+          href="#"
+          data-page="hotels"
+          class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300"
+          >Hotels</a
+        >
+        <a
+          href="#"
+          data-page="loyal-promo"
+          class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300"
+          >Loyalty Program</a
+        >
+        <a
+          href="#"
+          data-page="bookings"
+          class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300"
+          >Bookings</a
+        >
+        <a
+          href="#"
+          data-page="about"
+          class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300"
+          >About Us</a
+        >
+        <a
+          href="#"
+          data-page="contact"
+          class="nav-link text-3xl font-bold text-gray-900 hover:text-rose-500 transition duration-300"
+          >Contact</a
+        >
+        <a
+          href="login.html"
+          class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-rose-600"
+          >Log In</a
+        >
+      </div>
     </header>
 
     <main class="mt-20">
-        <!-- Home Page -->
-        <div id="home-page" data-page-name="home" class="page">
-            
-            <!-- Hero Section with new design -->
-            <section id="home-hero" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/043/858/417/small_2x/cat-and-dog-love-your-pet-day-banner-greeting-card-social-media-pink-background-photo.jpg'); background-size: cover; background-position: center;"   >
-                <!-- Left Content Column -->
+      <!-- Home Page -->
+      <div id="home-page" data-page-name="home" class="page">
+        <!-- Hero Section with new design -->
+        <section
+          id="home-hero"
+          style="
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/043/858/417/small_2x/cat-and-dog-love-your-pet-day-banner-greeting-card-social-media-pink-background-photo.jpg');
+            background-size: cover;
+            background-position: center;
+          "
+        >
+          <!-- Left Content Column -->
 
-                <div class="container mx-auto py-12 flex flex-col md:flex-row items-center md:items-start justify-between">
+          <div
+            class="container mx-auto py-12 flex flex-col md:flex-row items-center md:items-start justify-between"
+          >
+            <div class="md:w-1/2 text-center md:text-left mb-8 md:mb-0">
+              <h1
+                class="text-5xl md:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-4"
+              >
+                Take care of<br />your lovely pet
+              </h1>
+              <p class="text-base md:text-lg text-gray-700 mb-8">
+                We believe our service is professional and very trusted for our
+                customers, so don't worry, leave your pet care to us.
+              </p>
+              <div
+                class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center md:justify-start"
+              >
+                <a
+                  href="#"
+                  data-page="bookings"
+                  class="nav-link bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105"
+                >
+                  Book Now
+                </a>
+                <!-- The "View Services" link now scrolls to the services section on the home page -->
+                <a
+                  href="#home-services-section"
+                  class="nav-link border border-gray-400 text-gray-800 font-semibold py-3 px-8 rounded-full shadow-md bg-gray-100 transition duration-300 hover:scale-105"
+                >
+                  View Services
+                </a>
+              </div>
+              <!-- Our Expert Care Section -->
+            </div>
+          </div>
+        </section>
 
-                    <div class="md:w-1/2 text-center md:text-left mb-8 md:mb-0" >
-                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-4">
-                        Take care of<br>your lovely pet
-                    </h1>
-                    <p class="text-base md:text-lg text-gray-700 mb-8">
-                        We believe our service is professional and very trusted for our customers, so don't worry, leave your pet care to us.
-                    </p>
-                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12 justify-center md:justify-start">
-                        <a href="#" data-page="bookings" class="nav-link bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
-                            Book Now
-                        </a>
-                        <!-- The "View Services" link now scrolls to the services section on the home page -->
-                        <a href="#home-services-section" class="nav-link border border-gray-400 text-gray-800 font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-100 transition duration-300">
-                            View Services
-                        </a>
-                    </div>
-                    <!-- Our Expert Care Section -->
-                    
+        <!-- Services/Products Grid Section -->
+        <section id="home-services-section" class="py-20 px-4">
+          <div class="container mx-auto">
+            <h2
+              class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4"
+            >
+              Our Services
+            </h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+              We offer a premium range of services tailored to your pet's needs,
+              ensuring their comfort and safety at all times.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <!-- Service Card 1 -->
+              <div
+                class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300"
+                  >
+                    <i class="fas fa-taxi text-3xl"></i>
+                  </div>
                 </div>
+                <h3
+                  class="text-2xl font-semibold text-gray-900 text-center mb-2"
+                >
+                  Pet Taxi (City Rides)
+                </h3>
+                <p class="text-gray-600 text-center">
+                  A reliable and comfortable ride for your pet within the city.
+                  Perfect for errands and daily trips.
+                </p>
+              </div>
+              <!-- Service Card 2 -->
+              <div
+                class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300"
+                  >
+                    <i class="fas fa-plane text-3xl"></i>
+                  </div>
                 </div>
-                
-
-            </section>
-
-            <!-- Services/Products Grid Section -->
-            <section id="home-services-section" class="py-20 px-4">
-                <div class="container mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Our Services</h2>
-                    <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
-                        We offer a premium range of services tailored to your pet's needs, ensuring their comfort and safety at all times.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        <!-- Service Card 1 -->
-                        <div class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300">
-                            <div class="text-center mb-6">
-                                <div class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300">
-                                    <i class="fas fa-taxi text-3xl"></i>
-                                </div>
-                            </div>
-                            <h3 class="text-2xl font-semibold text-gray-900 text-center mb-2">Pet Taxi (City Rides)</h3>
-                            <p class="text-gray-600 text-center">
-                                A reliable and comfortable ride for your pet within the city. Perfect for errands and daily trips.
-                            </p>
-                        </div>
-                        <!-- Service Card 2 -->
-                        <div class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300">
-                            <div class="text-center mb-6">
-                                <div class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300">
-                                    <i class="fas fa-plane text-3xl"></i>
-                                </div>
-                            </div>
-                            <h3 class="text-2xl font-semibold text-gray-900 text-center mb-2">Airport Transport</h3>
-                            <p class="text-gray-600 text-center">
-                                Stress-free transportation to and from the airport, ensuring a smooth start to their journey.
-                            </p>
-                        </div>
-                        <!-- Service Card 3 -->
-                        <div class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300">
-                            <div class="text-center mb-6">
-                                <div class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300">
-                                    <i class="fas fa-stethoscope text-3xl"></i>
-                                </div>
-                            </div>
-                            <h3 class="text-2xl font-semibold text-gray-900 text-center mb-2">Vet & Groomer Appointments</h3>
-                            <p class="text-gray-600 text-center">
-                                Our chauffeurs will get your pet to their appointments on time, with care and professionalism.
-                            </p>
-                        </div>
-                        <!-- Service Card 4 -->
-                         <div class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300">
-                            <div class="text-center mb-6">
-                                <div class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300">
-                                    <i class="fas fa-bed text-3xl"></i>
-                                </div>
-                            </div>
-                            <h3 class="text-2xl font-semibold text-gray-900 text-center mb-2">Luxury Pet Boarding</h3>
-                            <p class="text-gray-600 text-center">
-                                We offer transport to and from our partner luxury pet boarding facilities for extended stays.
-                            </p>
-                        </div>
-                    </div>
+                <h3
+                  class="text-2xl font-semibold text-gray-900 text-center mb-2"
+                >
+                  Airport Transport
+                </h3>
+                <p class="text-gray-600 text-center">
+                  Stress-free transportation to and from the airport, ensuring a
+                  smooth start to their journey.
+                </p>
+              </div>
+              <!-- Service Card 3 -->
+              <div
+                class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300"
+                  >
+                    <i class="fas fa-stethoscope text-3xl"></i>
+                  </div>
                 </div>
-            </section>
-        </div>
-
-        <!-- Hotels Page -->
-        <div id="hotels-page" data-page-name="hotels" class="page hidden">
-            <section class="py-20 px-4">
-                <div class="container mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Our Partner Hotels</h2>
-                    <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
-                        We've partnered with the best pet-friendly hotels to ensure your furry friend has a five-star experience.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <!-- Hotel Card 1 -->
-                        <!-- <a href="https://www.pethotelbangkok.com/gallery"> -->
-                            <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200">
-                                <a href="https://www.pethotelbangkok.com/gallery">
-                                    <img src="https://static.wixstatic.com/media/3c9e04_a4cf86364dd44b3eb20af3965b5bc20f~mv2_d_5184_3456_s_4_2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/3c9e04_a4cf86364dd44b3eb20af3965b5bc20f~mv2_d_5184_3456_s_4_2.jpg" onerror="this.src='https://placehold.co/800x600/ffe4e6/1e293b?text=Luxury+Pet+Hotel+1'" alt="Luxury Pet Hotel" class="w-full h-48 object-cover">
-                                <div class="p-6">
-                                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">The Paw Palace</h3>
-                                    <p class="text-gray-600 mb-4">
-                                        An elegant retreat with spacious suites, gourmet meals, and a dedicated pet-sitting staff.
-                                    </p>
-                                    <a href="#" data-page="bookings" class="nav-link text-rose-500 hover:text-rose-600 font-semibold transition duration-300">
-                                        Book Transport <i class="fas fa-arrow-right ml-2"></i>
-                                    </a>
-                                </div>
-                                </a>
-                            </div>
-                        <!-- </a> -->
-                        <!-- Hotel Card 2 -->
-                        <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200">
-                            <img src="data:image/webp;base64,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" onerror="this.src='https://placehold.co/800x600/ffe4e6/1e293b?text=Pet+Resort+2'" alt="Pet Resort" class="w-full h-48 object-cover">
-                            <div class="p-6">
-                                <h3 class="text-2xl font-semibold text-gray-900 mb-2">Furry Friends Resort</h3>
-                                <p class="text-gray-600 mb-4">
-                                    Featuring an indoor play area and outdoor dog park, this resort is perfect for active pets.
-                                </p>
-                                <a href="#" data-page="bookings" class="nav-link text-rose-500 hover:text-rose-600 font-semibold transition duration-300">
-                                    Book Transport <i class="fas fa-arrow-right ml-2"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Hotel Card 3 -->
-                        <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200">
-                            <img src="https://www.urbanpawsalon.com/uploads/3/7/3/7/37370665/dog-spa_orig.jpg" onerror="this.src='https://placehold.co/800x600/ffe4e6/1e293b?text=Pet+Spa+3'" alt="Pet Spa" class="w-full h-48 object-cover">
-                            <div class="p-6">
-                                <h3 class="text-2xl font-semibold text-gray-900 mb-2">The Groomed Gato</h3>
-                                <p class="text-gray-600 mb-4">
-                                    Specializing in spa treatments and grooming, this is the ultimate destination for pampering.
-                                </p>
-                                <a href="#" data-page="bookings" class="nav-link text-rose-500 hover:text-rose-600 font-semibold transition duration-300">
-                                    Book Transport <i class="fas fa-arrow-right ml-2"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                <h3
+                  class="text-2xl font-semibold text-gray-900 text-center mb-2"
+                >
+                  Vet & Groomer Appointments
+                </h3>
+                <p class="text-gray-600 text-center">
+                  Our chauffeurs will get your pet to their appointments on
+                  time, with care and professionalism.
+                </p>
+              </div>
+              <!-- Service Card 4 -->
+              <div
+                class="bg-white p-8 rounded-xl shadow-xl border border-gray-200 service-card transition-all duration-300"
+              >
+                <div class="text-center mb-6">
+                  <div
+                    class="icon-box inline-block p-4 rounded-full bg-yellow-100 text-rose-500 transition duration-300"
+                  >
+                    <i class="fas fa-bed text-3xl"></i>
+                  </div>
                 </div>
-            </section>
-        </div>
+                <h3
+                  class="text-2xl font-semibold text-gray-900 text-center mb-2"
+                >
+                  Luxury Pet Boarding
+                </h3>
+                <p class="text-gray-600 text-center">
+                  We offer transport to and from our partner luxury pet boarding
+                  facilities for extended stays.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
-        <!-- Loyalty Program Page -->
-        <div id="loyal-promo-page" data-page-name="loyal-promo" class="page hidden">
-            <div class="relative min-h-screen flex items-center justify-center p-4" style="background-image: url('https://th.bing.com/th/id/R.5df0ca9808a774a005bee90c8f5c8e82?rik=CB143rDBjVmp%2bA&pid=ImgRaw&r=0'); background-size: cover; background-position: center;">
-                <div class="absolute inset-0 z-0 bg-yellow-50 opacity-40"></div>
-                <div class="relative z-10 container mx-auto text-center max-w-3xl">
-                    <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">Thank You, Loyal Friends!</h2>
-                    <p class="text-gray-700 md:text-lg mb-8">
-                        We're grateful for your continued trust. As a loyal customer, you earn points with every trip. Redeem your points for free rides, luxury grooming vouchers, and exclusive hotel stays.
+      <!-- Hotels Page -->
+      <div id="hotels-page" data-page-name="hotels" class="page hidden">
+        <section class="py-20 px-4">
+          <div class="container mx-auto">
+            <h2
+              class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4"
+            >
+              Our Partner Hotels
+            </h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+              We've partnered with the best pet-friendly hotels to ensure your
+              furry friend has a five-star experience.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Hotel Card 1 -->
+              <!-- <a href="https://www.pethotelbangkok.com/gallery"> -->
+              <div
+                class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200"
+              >
+                <a href="https://www.pethotelbangkok.com/gallery">
+                  <img
+                    src="https://static.wixstatic.com/media/3c9e04_a4cf86364dd44b3eb20af3965b5bc20f~mv2_d_5184_3456_s_4_2.jpg/v1/fill/w_980,h_653,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/3c9e04_a4cf86364dd44b3eb20af3965b5bc20f~mv2_d_5184_3456_s_4_2.jpg"
+                    onerror="this.src='https://placehold.co/800x600/ffe4e6/1e293b?text=Luxury+Pet+Hotel+1'"
+                    alt="Luxury Pet Hotel"
+                    class="w-full h-48 object-cover"
+                  />
+                  <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-2">
+                      The Paw Palace
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                      An elegant retreat with spacious suites, gourmet meals,
+                      and a dedicated pet-sitting staff.
                     </p>
-                    <a href="#" class="inline-block bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
-                        Check Your Rewards
+                    <a
+                      href="#"
+                      data-page="bookings"
+                      class="nav-link text-rose-500 hover:text-rose-600 font-semibold transition duration-300"
+                    >
+                      Book Transport <i class="fas fa-arrow-right ml-2"></i>
                     </a>
+                  </div>
+                </a>
+              </div>
+              <!-- </a> -->
+              <!-- Hotel Card 2 -->
+              <div
+                class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200"
+              >
+                <img
+                  src="data:image/webp;base64,UklGRs4uAABXRUJQVlA4IMIuAAAQxgCdASpUAf4APp1Emkmlo6umq5aseXATiU24n/eVPxdIY8I78d9FAjwbMbs+7/7XoV8v+Yvz/VdxbfVM3/43vaenLmzeqf+sdFb0SXVc+hzQOdNf6D2Gd7v7LwU/vHbo7M/2nxFHzfo6Qjwo/qdcfoAeVD4B/4H1GfLx9mvouJJhr5P4DwfgLn8Bcy05uN3YA09jhAzx9FtGmu/klzfzMAH8P/C8Ucaefs+dVdjQXmEdtNUWKWJshmS9p6wUmCrokeRL2n0KFRgzKgLk6U+wM6K5RBWmTr7XhZ/4QN7dy1ZmMqiq0zQp95JgWu0YoOnuP/JBCMKAoztiPZBwnvtcGZ3+uLIwLfRSxTXNTkw9rvDTOrS3aFo77T5fg7Q5xu+ilMgWm2RnXGUYGEZMSdhGBUEN4FLgnAYzzS97nJM42ufg0HdSWRLZo/PgXgtJkEqBwqxRLtTTeAhw3dOJ8BlzlCJaUyt8Fz1HOI+GAzd4r1ti7ipNgqTvy11CHXtXw/hdqnDaQbPr+/YwBzXwxg1D6nQEfxid8MWZqTi6FcUU4HRcJb2F+Sh7bN418rH+IuU6m5K6TjTZDgSTKpb6IVMH0rFoHNjtczaBTlSsoc53PXi2aLhXDu8IHpxqKcRiEAYYlUKn2ntdDYwSjRGC3GKpc8J/Yqry59Ft8WvnJa0Z2tSY/AquU4QH1q16WJyvZOm5idIP/fkfSwa2yfv2I86VXLsnFCpiltK70cAWjvdJRt4PAXu+db49UEfNEKfupU40eBfkfrE2Kt5UTRHPCpGyvuNSSzxfhlviokt+YnqRokXYB46O88F3UntAo9Xm8dhbgcoIGUoD4XKtR2ZJ+Mwd/xMHTCD5XflZTaQeJ6+g1L0pSGAKarYxwRczU06Ig/nVPyFVNtWRyrwa/qHwFnTEBxLizoUJuMdmzQzMs14D6BADeRou8B+P/anU7hu4mV0TgO4wZlt8dg2MYN7uNAl+WOWMyOacJztYc4gnq9X0tGbKhIc2Pa7eoSnT1dhgF6UnwoYk30WynmRePtFSK8cgwzS+VElEBj3Dzyf/rY/4DtuUksMYUi5DsnzmaeoGgi/MKR9+tUfrfHZmmkMvyC2+F1A362ZFEBdChaRuWRrPe/kvUo6alRfJday+UnaTL9EG+yorZhY8eenX1GEPsPmc3w5Qv0bEfKDN8AbBJibmcDJBBDvqmyx+ZtkRT//uk67HCKTXIkrXTjTUH+NNhI4O+S+FUdSkb054lNN9uMS/yRI1nggmiDfV1AZoHfMOclUjxdyHjWqaFq7zeD48he2XVXqPxOPCnE+mytDpQCYgUUb3vKapjjEMpilSGR9OTK15eEZB+J35zgppU6HKg9yg/1zviSr/tP+Mr//E6YuTJSRF5VXscFR3nznvyT5ZJUCYAunT3HUUuzFA6x9IsEpu7+T7zCsKmR23/hx1EIoxmp2tXBjZn/QattWEUMBCaEqEMxnS8DDvQ378LYLjvI6ReE88hd+0tBEiHbZkjMG5jF7O2KPvu1/0HUa3rsGBTQid9Rqo9/bQlNODzJ9fk8PpJXwkv46fcoD6+VXyr6wp0DPm002ndyLkqLPNGncO0XurAUhtQ/S+twv2rDGYoOqgr7kd4QdeH22G1FiCR33r8+QDytmjtuayNArBjOu7jB2eGzKkb9cAwjv+jKmdzmsRr+rz3yjx9MB8UzFcsORUNyuYgiqYP+A5DPPhi2US20Wy1MKj8Ia6mxcz/NpJb1zP5dBgfDeJdd/EmKCoUIWJrSoruMY6OBDjnKMM5rXuYs8mmIFnuv0lCtBO9JJDm7AHzlvyj2YLIq4+M/Ar+k6olrRDU7LkkJNbInWTWTip8e+uVTN7ZDsnbsNib2FF5fFaoj7qbVoxNaQUNIFNYyAcIzvxds4/yHdSQjRtw5VO1QSj5bX1hMNshCZSAiJG2M4lz6J9WzxMWGp5j0lydcSz0NcMDbGfpnkSzzSZjoS5l23khunpMIL3jlPJfVKFUXsmQ/BOfYYASL69wgTTcBkIUsBtIa7Vh5dj+2TEMeZfqIOQ0rMmgvB33H31WMHojIj46t/Znk3so5bfx9y4+oIUeMjRr4TMkws87HfOs+2TKi2LAVkNHXDADwAA/vCPtf677B9C9e/7J6vcGL0muekfwmwuk2B3DTHlism+te6vxrCmQI4VSCBNMmxB2opkvbJ80rJf4uL7VwyABwumQI2CMSxMoC9Y7scQPu8jQGp3t0vyhXYlYgqyC8WhyfIPnrEfN1w0L+s2pF9EMfseHww+6LdpU/tj+p+7yv764r4KXIOZ1u/1KL9cEMHe0+53xCM2YNivQtw3y2zfK743RQF85hnKyRhGmYDN9hGPGLkAS2Dg+YFS3VViOSEUF+1mlFFXiqqWr15yyNAP8+V/meRZgEpCF0uYyu6gsBLhtklxTPjVYvxmxbFSXQ3vTGhVXqUAqQVjxHxw2ulY5MplQwVVy4QsrXy5XUsH6+55Zkd6BUdtGVERFG/jIFTkjjLn7OWHi5qRduuymyd4hOFPIzzqT8KRncSc8H2yNpJKyBjcrBWzpCrzAz/lwuCHyKN6jnzomgqxGwsXJFtMgAhr/m3U2GfS7+cBrVReckUxGkLiEUqeBcAPDsQj/dvHkd0V0fbijz1Ko2vVOZXXqYccxn2BGADrMM9Lrd7FCS+W+BA95Cr1wi6OCNbpLaisZzOoaKdmZPdxM0FBk0haIvPrPV2jZJj08/MlJ8ldgCR+ZQu8aOmoi248cDNjwEuTi2wlUDYApuwAt8cFJW4OECD3dBZUhZKwHzsrXck/eBGIi0KlvnSuLubrt5yzhRriG9X8oFcn+LZDKf/GQQJoR58JassG8QMhODG454NlFAoGFNsvRdlWUT+gMwIqycjSHBzpLPOOtpGqNHBB+Cd+sESQaQt4LAX57z09THIw3Nqfy/rPXY7PQairKcNrvvuMAHaOEbFqVkFnODt5IbSIPzcAOqFaHQsZSbZzh5nXGd45FcZWXC/G1jhgmbaDIjJhFSY5rjUYfbd/qoI5ocqTmGLm65J4A8yqN/8RMk9R3PJrLmAMdDCzIatXZGUOsuQjjFGb+WTIEjbcf7QlrvNhWVDLkt673JjCCum/OLVEG0LiOc3f5KhtyZTyKyB3MxDDxpvz8NSTJ/xtVBeFpt8ki/1jDQXJLQMsz/MT9m4Z4zTmGyGmTZg2GqJK4t0JsqObmA70BnDRqZA0L3UmW+0KXIJdt+Yoid1GNvKjtRYXSSX5BkKR5wsGecrrh8iIt4RTYRbVmzB9HpdFHkjXYYIVX8SrvZVKTh6xPXJklmAOqeVpbSBUXiYOb8RIm/L/JgG67GXlGf+4hqShLtzuzSIFWdQZx8AADQqQEx4uRel64/mPE/KyycFY207jEwWNt4PFrymtaYW4dXC/OAAX0lA4wYkZ5ApiRMm+MIbdHwZZ7NqPfFsnk7SA4GUJUsAI8vIkW0wluR9vuQlfmhzKdfJ9kbpkb10++ERR7OUnh6PwBEtPMdZ5KHWKHoJITb9JTWcKbTqAWYt01wxhMY6m/E3wu3T8uSkvIG6Bs05Tp9aTczhG5Q+4x+CB4QVRQ+gU0lEl6Q91hX4ns+5AhGxoMdN6qJgCg/EtIXLdekx9w5DDo++T0oSlPUWyid0yl9K6PaLvq70jG4OLPVKwBm1e5f4kEV8hjajHux3JYpaec/Vcj4am6L7s9cihRWeeWWcYu64tgi8d9wWNsE2VoFluK6/BpBYEVFGZ+R7qceokMofk3hRnAdczuei+vsjzfvwlqA2KoiLY7cmB1/T6XPf5UVfTj/AUNtbpQzKa2EobJa74Nmrp9gbsvWmEWaRYn2ZdK6g64fObTiDAFWhHOxCVfSeX2Y4oBzmpayUHqI9MypV9o9Nv1R/AmLj9SqwDVjGORQE52qk7wSgELSvoadI3FKDsfiytzHgOPxTa2RZrwhLamQH1+qnXzbatJmUs71juPH2Ky6QfHoAHo7mSBI/QoR/5NFffbo7tKkU9xVKGYVdBkEd9eEcNwU6+4Qa6FGQypgXXBEhrsint4hirWP2j+pp6ig1g4c2pzDytj4wDoWYEL255XwK7PteSIV+NkwP//VL8Q37mg7ijc40PXXgl/uAfTqvzoPNsyeeyeqekl7n+MPXBwn+iY/cfqyllPCrlNwV8kEsn0kACxV4b2zz9Nx3FQRDE+PSUNjz5IjLGgxOXGgVJthB+sCtLJb/RZD8lcZTs2qtNpar1wch7WiCu7F9op7EG3IRsbly3eylBF8E1OeYzD4C9LEQ8T8ydKWL7j4v97qz/BHY86td3cf7tZcLh1zpV06TonwIruSbvJcawRdk29tgM8akviH1M8hv3vZ42ZY6vt3XgGH+zeHUMI2BlDmSahVyc1Lb1Mz2bmrXksP1Nsh4Mx/+yavLWGq2jikypwZVBPT0Ll9siN3v70RK147QmXBgqk7LRfgyRZ+gklcwRNBPOZhoPzeETVtETdLPpRpLQeNcJ8i/91WrskXs5pc/C/I6AwwSFHNocmvXQcQGajWp+PGQ6kbCJ/XwU90E08Xtjg9ZeknjBjY9lS8y0gtrJCrFJi/jgoyunQnGcqz9PHZVkAfKT7mcaA0ok1z83bWTq5mlbs8BWeGrIxjDa+MToSoTFgvqpPLIZktu07yF2Zc2Nig0oZoQdleGJefWGByGjHc+gW0PHZuBSoPsXmmkv66D03aY5mze1l6LF+RvnE2Nga8jGpTwHRn9SOXVhHuUnuVut73UWjlhi2DXLblZEJkTKHkZ+WPqhsY5bFtfosGIUEVCKEoO0j7wSsqd/iVHv9NME044Il+ZIvzd9R7jmh9ReE/cpPr114va4f6/j/BfO74HR8PqaWhcDhIrgEYr+2EJpo6J1HpFKWxgpEJTtuL9fqUD+u1M5PVPv6b1TJii2iT4guHsGtk7uO9U8CHxGUYMRW1KRPVsDQyOz3WYrmY9OjFJyE71e+kmahn6LvtM/Vnx396PdY/LKjRtPszvD2BfR/xkDJXKpQYEv2uCS77xJe8zyWqQFQYHP5ZvtG9v1iVCTzhhoyrBLrj5EeDafiCRMP2pRXKVLd5csISfw0QuEgtojIFzZsV73Ti8JPcx8hGfwGlvQD0RJmTRCqHxckU1v9gEcWipppFVzn+S5JzvhyjSLvKk3pSBcv3tRzEbhcTGOceE9yCFPUsJD5XaBm3bsDOShTKIGQOLicFCpcFSvIMlT8YnS354t8iGar4ZarBN14Tg9L3TyCnXRxmV9/FazrLuVYCq562VmYupIwt2DpqxQWn8AdOl07guHxDu1AHIVFySQLwztmznlAPr4hvzW6y6/dWzHXHcMrCwhRjoVfhoOibGEFUiXuMw7Lrf4lymyZaA9334DXoB8wpKn5ofXkBebeDB+AtUDUkSLi0ycC8yiSQNQC/3lqoM++GZOve+cwTGnoP+WK3yt8h0DeX4Rog6CRc1OO8y5Ktd9d4hmUNCifImJoTNA9McKGlRLGmetk6PGNGOUwxVnZ2+o8Zd9f1cqlO5U2mAkJsp3a/ZItOeaVvvTfMEd8EVcJIhwp21OjJuKxvUFVY/3pOQQCEXB3ih4pq2vIZ4rKXSAg6T2kPsR5+8U6xiuAuJCixdoseshcUU+2sMN+z5WVeyQfVn16v+bLy1KGwjRMDyBnzELc1ohX2jCK9Y1QZBrdUtJLBDMImmdbnAcM/4F0TGcZdjz0RlZ70lZyl4zlQZWoQAS8hBNUY2KsP/jPv4nS3HXhal8d/Kqs2KWU/aDdGl7Ku9HdpPlBHzv5LsT7C4vPa2fTmCkZ8wZKAt3lt1rIabQUiy2TsIfMazjqtQzaAcUi0E/pzmxC/pujm0h2irUZuohkiHhRtqWJ5MrctQZNX2cmlltk+EACvBA65n/85nafc4qTDxP4iD+i7eqgTCVYQ7qm6KORQ4xqnsRgdoQO++MXzUhViHTX1dcszuHYIigS0TypQyCMnj94pg+eHC7+hgff4l2Eu6cSFq0XC0FPs2dEwo/ZaWhFS4Pqj9m4n0GuMeAM/8o+JFr0w8lehlG06KSLjbSt9mZhmoo7oF6MtIePhXVKhOJZKjCRgf4kWhY55TliNwcRpacW4H0nQKm1Cdd7FQngsloAdY14rXoEfo+rBPURGes3ucDHeTop8geTm2x2DMNwxw6wmER40k0mriquKgep0B+4oX+PEzox1G9wCWMa5R8bH6/PHjN04lMtPD9yM04dRu3nizM+6MjE4/3UUQNnrCdz7Go9L5kt8NoAKY7Sd+gBdoWxXmvZBca3eBG9SAWbloo3QU0Y4FYs3NuRlAFzSeES9yoxp31iJV3c4Yno7IOtkyrxwuieeJEAj+X/Tvl4u9AkeotoJEzhb/zNLE8HgEpGFcjf5PiEXYwhJCjHV4CsEMybygom3ubMXaTi2OfyoPP2+H1PjGZCRPdg7paDQpXaf3KXj0cOkvnGHIHS8qHf7rmE1+k/yfcVK++VuhcLpd/JDihl53WburtAg1eLO6U2PFJf9JJ16yWX229nptPiGGV3BnjCV+GhB/bqVA92vD2sRFVfEo8S2YM6+moqM9B10QuvCYCz6BC/NlNAtZOvI41WYJ1ZknD6l2usflu6cum93NkzVjUO8vOukaX1mCagnXxwipniwNppSq9nMmT7DagvmgVK4bYneaUEF0xyRtt4yxX6jDZevHPgD8FKpy9JkKz5bng3BVhEMcu5vSA2ddbidtJZV8wlMqCn8Y3HqzL7rxVS+9NV9MLzEDZLaEsAPllbJm+23QEOkNQHAie7a9liMk52hb+JDHTfQqb8t7VSPIc44wVYb2nbx3I4zBhHdl9ylhyMnh/oCnddH+NTkleIoL/YxP+ElCaviotfy254GgLAcgUGB9c1p4nmt866APoyA+Z6BURbfnoCALB2nNvDRy1UtuMJrP/mFKqXRg06BTvxWxKALiOLpZL/TiB4IPaOgdB1VdB0nR+Eid0M5BTdlsVAE9iOieqE6mVxhvrrBGxJhhy2JaQ5w7wCy6XufeqLqhjZsmTVxvjqyhVTf54rjFyWjw9LEHuE93HWrcagB4FFp4efr8jx9dSVHfMdCPOytksAbfWe1LOkBCz9nQ7dbZiDGxwsP/vI4lMFAIaq/jZc7ehF4oVcKKDTsk1eMSAYmv4cIi4e6/bMrnkse6MmD0ogysRRZB3IZf991upsre5a00bh/BSYO2827BiL5Ltm9d4I3w5Fl5PZ1XBtfUvP49yLvCFVfLZMmoxBoBRHoLAXI2AeISLMhQ/qjqCJkpA8yqBAflC6yKd/zWLBXj4ajH7ziIp3vz6MEbX5QTx+qWTEWMbWRUNxL5BnExhYi/8z6A+hfRVgddvxDWkKjZIBaKAdLZ/f1mu7bRje/IISOKE2WKNoU7HwAjzjQJLI9f56vAQ4QWArLUXofoCDjGSLTaszm4OY7/RaSG8h5FHf3GhiDn02YEplWTd+YVVfcVoP5Ocp4x4mP3IoOyOLb8iKljrEi3YmetZhlLF90zheWzLnVIfCrJ8GoB02Y10xJr7ie4bkfq9auf24Qxtv5Mei7f1gzclgCjAcgH1vc83/LPDwgG7McQIAiCAMjZ7ZK1fIOpArhftW66vsbuenjBGScIOd0kB+klNDmG4ECY5NxkKSxsjW6vcqRQaI8r4Rvrpmuaw8vGnXH9FeFAq9zTHSwXgkfvXHrmGwygIl1+4D5lJoMX1acFXvi/hWEMqh8AU/57DbrYlqMm2Wvh/L9AVJ6eBrVAHdSm4vBIE5P8iZM85aoLyWGqNFivHjzu2E7o4YM+UFTLZoXI/FqnirMS/eWUEVJTrqBEdO2S9yCkN3X3CQfqCs5VWOvRPGfwHkgJj+CaWjdq64TRn5cRqjKtVjvYfYBfH+3gc5VwxXuM6WmvCQshOfXQ3Br1P16zN0uMDfGwRIZMxITbWGwm81QiCcvZ/G4N2DJMmzRL0Y/C8YIOLslqZ0Z78QnkKQWqZwqBHhFNldKjOLI4I0PKr7He0UZKhtDDOphkJgN080GkOSoGyvBPh/S3gZyEDrk5Tsut23iD/bu42iaim62YdTkQPQFVSAq7/2YZS4kLg+EHxES0MaTaZyj8Tu03K9WdlFo6rWOfXP9ed+DwVqN1py11r1vO3Gmrjta0UxerBCJ2ltdIVjCpCvQ7PNJBvOb+qM8Dh/d2abkISIYgtoxm3rFTeD0NfLzYQI1taZgJK58ZwmxTkmZ8qSBK9HEHwN2aHTUvImxvvRQoEbPmu/d7LhRklToYszhSfLdmw0NR5XP6FKr1LCDYBzXKxH5s6hJvQr+K837nEubjp8eEHV4cL4gwTAQpgWCEPwpVkeSO4sc5H9+0RKG+YvCumFELO0ezzM1d0YASIGizA33yuJPWkTcSPJ2Ri/zcA8r+ExLEui0epZLaSY2oIA8pP65hy2vgicVBjEyfzsVcvd5IUPTGIMPkzMbaSB7ed2IGwSIfKH3RmDdC+jXWpgxgxwvvHc2OJtnm9N9fGaBzwcXJIG6Jxlst6lEr7sQiryoQJEW2FiRoTQVGqmeEtD7hUzFNGfYMIYUpqfrmgSFc3Ee28k0poZQatrFcm1BxmpKm4p/17c4gp3BLl/Ye5+ghTMluvxtKbL2Ufl5QcDxkHdWjjqkjyxCoP5U54aDfQqZLYr/hAbHNcPY2R5sxFw+rUlvyh9LvdU4D9IvPjjDcg4qWrxeyDXHcbLOYRImo481hIoPmJCxXfvMz43pTnuo1SXgyGp81f5W4bfG7vSrOoIVpghAFYTTZXqjMgjD0aJpoEuSX1l/3pnHgCoho68Lu7B4MOsoNfaXr7oqOCj4uq3pptk0s2HNL2CbL0S7yzt8yxq05rqVFbRfVUwyvrwFOCp+Inst2Wr2hneC/Wr0R60udmuvGwym1zDsfcTPt6hBIYvs94hnsqonfp9u3XB0vB8HDNFDsoX8TEy9/dRLIKonXk/knsGvIg9luWH++V/Kd/mBVjWWutFWo462/5GqhxWlPQUMFqjc66jvUnH4fO6hEMEXCgASvGGLSqj82KmNwJWlmUFqXqDPVvzH3AP+ANVTZ/NHHBITVwBWV0n5fk5BTzXVQ3/RQ95fDGATG6D9DrFXj7Q+uVx5UjfCh7Awh9C+yGiMzQQoNhctS0MhHgo69Orn9sa5tQo11w6p8KeD81vlajwDTvsJeIeZkva/cE1MpFkBXhTiEW8zjZaR3qDk0cjfrvqcptGtGZLwIEEOIufloq1kxqmasw2gnCOhsjkhF1aDLUoGub5ZPlsHwG+C1N1UQxb95kxsiZGOZ6fmA/HE6X2pKnV+Fkw5Hi6TjUQk445GhjZphPelV7wLoNr2bU4jwUrho8IT/6GVq0VzNYyEBnVYCcmjNqQKmMANGkednHlMKsAfgYVeN9AjLjP224nzPd6kjSZxn3Fe4g0qGFeeXwI9biO6F0lnjXyUlJx8qDGwnjRmYsMYS7Xkzionydi86l+UhmxWzBoQuygIoxn05hINIpZ43N/zx9YoTyHg5AjO4nB/40537Z8F0MgWZggoUPrZ08k+4GuAfTnqbjs7wKGjn8DrYJw9UVhg6Sew7SRbJuyhwvB0bp6ghiKqqE/4h1EP7mDL/Sq12oQVP55pHSL6dSVCbyVJw98k/r5dXqcg03rF37g7JIMcnupc+rrTopBhUGRCsHrwuFYAdPKKv2x+/oEuu/USPbxn4h0y2oyw0ZgNFYNlbXftjp1iCSpfnqRIzkDf8NQouN/8Nl4jI/TujJgzx7vd+zk8werAoi0yFo3oa8B2SXVF5rVrDv+fYDHR4R9uSnkDGw+FaB5IQ3t9Zg0MSeDfVeKH5y4UNebp3nJVxKf4TldhJWfYH+y0t8aKyIBqqXXWcn6Hg1CJhQCGVz2/URGIfsSNLVpydkJtnI+dziZ1X/fn+U+lhu9P4rM+Bhvd3dPomGd1WGBMqV08nOzCYM7vtrkV9EUxYJpYUnwloMKM58m8CZX7L244URrAKmpqQUluPk17F5fNbh3EXAxzpuykXfdDhfMGeQBFb7ttKAtre6m2yT1CIRD1iS1WzCiW7/GNaBUtKFBdz975/GtIr1E2i9lnxhWqs1gWzpmHPqQgMUamHX2PEeENnQvfigddnOSYfPBzOAzSibcQ0ABEexTHJSX9WTF2RCnGOP2SUXZ99wJeHftTDMzlKe+BhQykSTV5oSj0jn18jl1yUNFix0/0n4L3AzERBLCNND3CAVMUdRK1YA/6QLg4XslDotpat5qustR+Itajd06P7hcydQ/+TL6vRNCCp198fLp+kxpOANU6iExtmsQDGJOkW38WBbjLibDBQu16P6g36iIucV+W8hEbUA7ydJY/C/XSlI89tGzh/F7wtjCkEgaUNZhfAZ/K/UXmo4gU4jEvTOUD/9ZBEJvzs8tpsrvvNKJ750tKoPC/btPRg3rHS1WHQlP4l3DLvb7W8c0fsAnFYesos5cGtqjwthE5QUzeaRgh9a4Z+9IDftne53u5sueaQ8tj5FD3faTeX6MZEeBbUTdiZa7ETSh/qW4vVA4zllZz4b/Ltu/kn7Q7SD52xEClJGUMCuDu2z8g71jhzyW7I5WEiI6l+Ui+sUkVgyj8xiBaWlq/w4Ga2AMOKnwzVLVQ5cYokA5/FTfcz5SxqzwmaFJssC7DMC3x3TVI/EIh2iIuYSJ+qczx1pTfV5GGSz/beJQeXlJg9HpAWsSAThDWLR6ON5e+vMSOKEVajmzfm90Jz0MdgX8Yfbf3YLl8ICua5Q+QWwZ4D1UDhDu1SQefVMOnEe8ASSVDeXL/rQjrGmRxr0unrRZs7PmKOfGAGr0TTqVP5KPEkmdFGh6jLaHBuRn6WJHefw2TN6wgY3IK9Wr2tyd3zh5/tWvDz1nscuCSZF5jHMfgYrDlq5fWAq/CMgAu8Ii8VPHPXN2R1/btayCS4oaamAEzP9buScsB7JAPsD0c4ewjEZyCNPMXnN9lHDp9SoEdWpLVfTRLBwh9YXv/tktqbWxL/6ijo9ZSrpeaOF/Nvv1HHufU1N/YeaarevuGOUnTh8yXg7+V0rrUTXL7WJs0fpdUcJMPxgKMP1XJMMJQI52yQ71K0Gqzhy2ssJdroTFvwAEMoaxGhWX7SArUT3R20r9b+5DmOYuzkLqCESYXqI8cqpnJmimYmoknzivQgKVhJHbMxL/InZkeO5qOTOy7hyH232R5E73CPEfhQ3VcXVp+JxrW+UJ0EJkpteLArtwQ4vEPux62fhW7vC/DnQljYmPRBzPBWSvMTa95/Kea4j2b9xHfTxYAhedhHVNIy6KcZw18eoF0sqbrUVBiLXzZjIk7Fvy7fjFOiqcopE8btNlf4LEAz2LBln3u5yhAiPZ3qRuZUq2fVjnldahvr1bREDM5PzrnG/c7UzgwApU+jT6uEEDwaz4mMOmgUaUMAA4P6eMsokygJreNmkndDsA0C3W4h/Mg8leImmwJQXDdAncQyppIpCqx0tlJiBsmwpS5q6sE505+nxeGXzvP9VJ8piwHiikYWvFleZTKLzPoswm76WQzk3piz6y5GV8XSn835UsQ9wqvvTT3KkGZU+r0FXcYDDxJsnXgxQpmUUP7nEdFUg61ifqlpw3HlIPWbz7lzFJY8A6IQ7okNKPPC6L7u6rPjFYFrOHXvobdLsgNpK7fUGWS6TTlhLjJ5wOWAWqGX+ZOgE9Y+TITeZZUts+SpZlmHYxx0ev2Z0jI8FbafIIDkgcddVW5qKFjWanwk1Pb+yqgTtdIgIcqrTnvym7u/i6L6JpOwQFbgUVYEzaoIakYZkw1aVbhYw4emhAsbVphY0GvRKiqIX+wuuyiBRhyDK0GtXnx620Zz/n+0iQQ4EfWkuKpUZn74vP5fwcKGLtdI5tcIq5fyGOqNQKLwAJrnp4Pb1Kgq4vb3jVOJsmQ9jAg2hCzgOoU2iC03q646aP0H/GWkd2jkWTD7NeA4Q7beZ4aohBaU0ulRq2qm5eED1idctgY3aBzGL2dxIgekvMpSpVUjIbIe5B2hLHw+m7wxFWV2Op6FNkLDhlsfI7TjnEr08OO/WL+8sHtfvWV1OiiX03tuO1PwEai5/ToeJ90bmrHd4kZ5JPry5ajws0gXgu+O7wKhMkjYKtdqgs7E/5tbqKEa1T48ke9aPsF8SvUtDq+MmMDBRdeUWQZR4OnfITjH5jvLFRqQ7ns0YRy7Mt9YOoKIFwMmSB/36vW8V/t2sofy0kRyz12VVQQIUTo+n881YXcMIjnp7I8tpcsS+4E9dIje0nD6Vbbj9+3kSyGVp4oNx3RD+OIvM7o+bkOZbNkLC6eSUynE31cDfeOQR01UHEC2q+mSx6rW5JZcmvpGxrIPdr44KJfl8VOv98dTWPt+c4z11DYdLWhQMdTFcRQT0vHHVg9yGka8jRxFTYmdqNDNozuv1pTS0dWRBfBNMGX82KAH9aJX76Gn+FHalfyRXwPmPq9FJI9MPiX+a16Ebq2pePK/PUjf4A38S3P3iHrQtTdU1MaBjcb/6OY5zeTa+ZMLJ/DFrQOIj6fHmvDum6y9w31pEcOf75MLptQ/HLOBrl/xAQWXnICBQxSLCQrs+/5SSEERsZzg0h37acdz8thYQur+//U7u30GHYPks6USJQuiy02DRFWVY1MCTu4KLJUFX1odfTkjm5Qn0cJJo+tdBQ9bBvt72MzqLm/tNv8boBpSRvF9paswc2rPaxosLKtmrz5FWlXJ6gxs9G2fXmhot9ae9IORhgOyqjp3IB3FuPo2RRwLR7FMbxJpBruOOaRMr04722/NSwh0iIQSj53WMzyOJ+DImq+/QfuphdTvXadcFUBhv3HapRKKTTJLQlStnvHV+drhDZF0J2ApE00LkTahSUQmw8jTYtZvzMGNhwvopJuGoOkSdDvl4pEH0KRSi5XiPzZylcpXn27gP0ofZaJqLXmEVgp0LypwGYnHIaHl0OoJna36M58NGwEk4XZGP4KBzVFYwqiPcPmk2a+xBmwc5dCQ3o9fxKO8gkSxNOC+ps+ZujhwTTVRGK4qizQ4EWXUCZ5g17tqBKPU+7qVeUruCMK7tAJuFP4Sz1C/i8ZS0GAJ20Lj9Wqxdd8sSv+kIOKwrt7pthP1QVgd/551SDs3SLBIUCwlW4FRd93EuvsxMSBUMFUTtRNAzYVNBNvNwc8HpDlTFsE9G3P6kvgA6zUUHZY26XuC4ZG91Si3p2fbb4hbABSI0JAfS2RNOTRrZzhZS6COtL55DJ1acetw06IMXchgndb2fpGV8xc6vRmX3kilvF+QqzSFre6f06cQqO/qbpJzj8vvdASNZK1Vi1NYlcewV/hfM+iLeC2DF5FDPsPZ2S3d37wwyJLpfzJbhys4Dlb8X1RI1aArvteIAIGVrmvM6OHmOMRDFfAv/RQRENKGkxn+UugQs95rcFi/fReHThCnz1lqX1LkoNWJm+GjjY00Fi78EMrLAL4sF0ECEVsn9JMhgVKnSyVlOEtGkLTUN6Fm+gI5kPR58ZXvJSCJRd3ES/9uggqficOyYy9jwK35miFYsarDZClpD0OxpuLgUBwxI04biNzFSvwU4Rv8uofhnOu3s6W8sKrV+JAvDQmVb3dbOmhNO8G+ivX9ZrREVClyh7TVzzYWqVAf3NeBG8GdJWZvLAk4ii2jBxOXUZJkppmC2aqHsX8QSm+m5W8Fv/DPEpVUtYS7c4B7Hl3MumfhJxqzr6odu5tFoN7QbG0R+WSWxO4c68DiFONEQzcIFvXD3QskOa1ygRGFsMO+ZGfRCmVz1rpsOqCCNr4NIJSa/l0Y9JFtCeOOG6jsBq8QVmsSPcxK+w6vUJWFINe2FdRxLBmKyNVwtGjLEGrp2HPNC9uJKdLNZvi+K4sMuZ62e6hmvD+rA8Q3d+mYHQMN40OO7H0BAvLonSZRk1r2JErqwRHo1X0BWfRiw9UZJn8inQkUnGlzASo9Z3DzAD4hc9grXjuIE4bpLSvi4ME35djnvjSb9NAkquKXR0LOrtg7e9R/Lb2RaizAoTM+cp6oKCD63jmCBrXBrTP/I96oYL1R7ZdOBItTxc6wq9l5pC+DasQPDXE418CP0xtkQTMAyhokW3avYrl/JiKjQvHlVolZMFGnV6OepsvotZNP2z5AXUsDJsEpqED+NTLHm0zBEZqIQcb6fcgyX/9KFM+U7LI628XljHhrApUJPfLtrk3XC+xGqrtSjp5mdEnanq9HgZepYJSrQIBUgO5r5j3YWfw8IHl7g4PwxZ1fXkyAzMyiRCXI5pmq9OUGRBeZNJ2zaMte0+zUTXbbl/xBaqn7KvUFX/CjmU/rzUbWyI9jcMZLrvJC8iACrtOg7YP405AGh7fhOmb25D4aIJZIOOpDINZLqHyipn2ZQG8AQUsCNyp1fyDqMLbGb650JefOjRz0WZk+z4YTSJJgRKejvmeSY1wmBRlcY6r6MhYsF/eQFExTOlpY+i4bJVtUjyHZN01lraxoBt3JaaROJUybAWXW+eTazUkgd69qqgQxP1uZVimR5/166hDiSRJYQ7pABw9VPLW8+t73YAHl8fZF4K6Q4FY2ZjOcWqQYkNdpFdhha/zEs0FEdBNIVs7KQ4EEu8kQdUfR8wDkHdQ/43OcbtGn6y1rL2/m5r/3xJobWyWkkW3E0bJIYQrw8dSEz8l94+l34EJtET8v0J0ut3j47G/p/IUUtTIfQRt1/cIa/8Ej6OJIr4GLdE9V9qUEUZAiwofqEF8mSkrHq5N1qDgahK2WKBdQP4AhzcEtNaSI6A48liwwNzt/XKmI+Z75tReqomznDoJTu/WRX5AqFXC5oei7s3JaLbj+pKVJWz0wqHiN6J3jPTRQkya5+2R3SlpOlBVdXGc/RQDPXG5bTwX+mOI1Q5IwJdz7cJ1J6m42m2fVUQFpQoLYMhB4KQ1t85IJEWYjWkVnG53jSy9m+0OOql1GMuhPV1/3sxf2mqE1DqZIrX967UhSxouVv6tetHqS+L2h52E8Z56SNiR8xyOWHe5+wjO7PqdSJSD2RZxXR3VdC+ESKHK8oM3W0d0CPsZcZD1XPklejpARszWO9EbGKKEkjJLmoPnWwTP4kFzqfANo6JZ2D0HlnJnsPQPUF6rH5PBlqbr4icytnE2gxBrjIll3QcIiURNfJvx74Ihmhz/LPg05h5jl7thFDpWlZzrmjy/q0sO7aZI2aiMSBpYUWdRXv6sZMrw4Nj7GLcTpZJF4qjM4IoWzbify0WsHAqCzAcP6OU5gALmS1JnkG2jpLXMAjUjy84EFs71T3pls0oZh6u4kdZjRM+ti64qsrGncV5gLpvrC7wDAAsfI3HTaW+u6PucGGtf6llVk6Cv9bZLKdJHiym7dia5SKtKMmjiVH0Fe80dowuxYGn8IeXz7Q7aFQLBBWg5Ja2cx0ESSlMZ2SZ/L3jbDrNNpKGUpOORnm+XTTaaPlSto7b69e25bg5b/PuW5Sa+DMviIFSYF8IbfmIQ5rsAxOOyMrFhFaR0GeK2RxBxwyWtOU6HY61uvRZTY/xuy3R9RTrKqWekG2ywMAbfRDpvDTj6gNPMHnbHgSyMkRJZfoxIQeKQ1DYnnr69PzNZc95m0VsE/yJ0s4E+zEhrtIuT4IMMG2kd1xoqlfb85Gj3rZFJoL8k/yWxkR+qmOe3YBKSv0+K8CgK6YWj8jQIVCHbLv/H5zVL60mcGCE/2EvwmADPOuhj4Xmn1LeViz3SybJa4RxCtIMvFBFQII5C5pvdfaXjb79O0C1tF6E5+eeeVCFIgLR6zZDrT0EEJYlmOJqNmDdDKPpKx5JVV6CSiqmaKJKLtv+DxbNf7qfW2TPj6dK77hEUfrTdmD9Vobu0beuJ7qWwFPg4US0T1YrzOmaO9/JcKVQ4G6U8ZBgeIyIUosk0EHKZtk4K9rhTkzjH68O1llkhYXfweYfw2cIMQq6SJSoZuAChgjc/ejj522PWyHhTTIPOesOJyIAnWAAAA="
+                  onerror="this.src='https://placehold.co/800x600/ffe4e6/1e293b?text=Pet+Resort+2'"
+                  alt="Pet Resort"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="text-2xl font-semibold text-gray-900 mb-2">
+                    Furry Friends Resort
+                  </h3>
+                  <p class="text-gray-600 mb-4">
+                    Featuring an indoor play area and outdoor dog park, this
+                    resort is perfect for active pets.
+                  </p>
+                  <a
+                    href="#"
+                    data-page="bookings"
+                    class="nav-link text-rose-500 hover:text-rose-600 font-semibold transition duration-300"
+                  >
+                    Book Transport <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
                 </div>
+              </div>
+              <!-- Hotel Card 3 -->
+              <div
+                class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200"
+              >
+                <img
+                  src="https://www.urbanpawsalon.com/uploads/3/7/3/7/37370665/dog-spa_orig.jpg"
+                  onerror="this.src='https://placehold.co/800x600/ffe4e6/1e293b?text=Pet+Spa+3'"
+                  alt="Pet Spa"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="text-2xl font-semibold text-gray-900 mb-2">
+                    The Groomed Gato
+                  </h3>
+                  <p class="text-gray-600 mb-4">
+                    Specializing in spa treatments and grooming, this is the
+                    ultimate destination for pampering.
+                  </p>
+                  <a
+                    href="#"
+                    data-page="bookings"
+                    class="nav-link text-rose-500 hover:text-rose-600 font-semibold transition duration-300"
+                  >
+                    Book Transport <i class="fas fa-arrow-right ml-2"></i>
+                  </a>
+                </div>
+              </div>
             </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Loyalty Program Page -->
+      <div
+        id="loyal-promo-page"
+        data-page-name="loyal-promo"
+        class="page hidden"
+      >
+        <div
+          class="relative min-h-screen flex items-center justify-center p-4"
+          style="
+            background-image: url('https://th.bing.com/th/id/R.5df0ca9808a774a005bee90c8f5c8e82?rik=CB143rDBjVmp%2bA&pid=ImgRaw&r=0');
+            background-size: cover;
+            background-position: center;
+          "
+        >
+          <div class="absolute inset-0 z-0 bg-yellow-50 opacity-40"></div>
+          <div class="relative z-10 container mx-auto text-center max-w-3xl">
+            <h2
+              class="text-3xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight"
+            >
+              Thank You, Loyal Friends!
+            </h2>
+            <p class="text-gray-700 md:text-lg mb-8">
+              We're grateful for your continued trust. As a loyal customer, you
+              earn points with every trip. Redeem your points for free rides,
+              luxury grooming vouchers, and exclusive hotel stays.
+            </p>
+            <a
+              href="#"
+              class="inline-block bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105"
+            >
+              Check Your Rewards
+            </a>
+          </div>
         </div>
+      </div>
 
-        <!-- Combined Bookings Page with First-Time Offer -->
-        <div id="bookings-page" data-page-name="bookings" class="page hidden">
-            <div class="relative min-h-screen flex items-center justify-center p-4" style="background-image: linear-gradient(to bottom right, rgba(253, 230, 138, 0.2), rgba(254, 243, 199, 0.2)), url('https://source.unsplash.com/random/1920x1080/?calm+dog'); background-size: cover; background-position: center;">
-                <!-- Full-screen semi-transparent overlay to ensure text is readable -->
-                <div class="absolute inset-0 z-0 bg-yellow-50 opacity-90"></div>
+      <!-- Combined Bookings Page with First-Time Offer -->
+      <div id="bookings-page" data-page-name="bookings" class="page hidden">
+        <div
+          class="relative min-h-screen flex items-center justify-center p-4"
+          style="
+            background-image: linear-gradient(
+                to bottom right,
+                rgba(253, 230, 138, 0.2),
+                rgba(254, 243, 199, 0.2)
+              ),
+              url('https://source.unsplash.com/random/1920x1080/?calm+dog');
+            background-size: cover;
+            background-position: center;
+          "
+        >
+          <!-- Full-screen semi-transparent overlay to ensure text is readable -->
+          <div class="absolute inset-0 z-0 bg-yellow-50 opacity-90"></div>
 
-                <div class="relative z-10 container mx-auto max-w-2xl px-4 py-12 text-center text-gray-900">
-                    <!-- Prominent Call-to-Action for First-Time Customers -->
-                    <div class="bg-rose-500 text-white p-6 rounded-xl shadow-xl mb-12 animate-pulse-fade">
-                        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">First Ride? Get 25% Off!</h2>
-                        <p class="mt-1 text-base md:text-lg font-medium">
-                            Your pet's first luxury journey comes with a special welcome offer.
-                        </p>
-                    </div>
-
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Book Your Luxury Ride</h2>
-                    <p class="text-gray-700 mb-8">
-                        Fill out the form below and we'll be in touch to confirm your pet's reservation.
-                    </p>
-                    
-                    <div id="booking-form-container" class="bg-white/80 p-8 rounded-xl shadow-xl border border-gray-200 backdrop-blur-sm">
-                        <form id="booking-form" class="space-y-6">
-                            <div>
-                                <label for="pet-name" class="block text-sm font-medium text-gray-800 text-left">Pet's Name</label>
-                                <input type="text" id="pet-name" name="pet-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50 placeholder-gray-400">
-                            </div>
-                            <div>
-                                <label for="owner-name" class="block text-sm font-medium text-gray-800 text-left">Owner's Name</label>
-                                <input type="text" id="owner-name" name="owner-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50 placeholder-gray-400">
-                            </div>
-                            <div>
-                                <label for="date" class="block text-sm font-medium text-gray-800 text-left">Desired Date</label>
-                                <input type="date" id="date" name="date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50">
-                            </div>
-                            <div>
-                                <label for="message" class="block text-sm font-medium text-gray-800 text-left">Additional Details</label>
-                                <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50 placeholder-gray-400"></textarea>
-                            </div>
-                            <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
-                                Book Now & Get 25% Off
-                            </button>
-                        </form>
-                        <div id="booking-success" class="hidden mt-6 text-center text-green-600 font-semibold p-4 rounded-md bg-green-100 border border-green-300">
-                            <i class="fas fa-check-circle text-2xl mb-2"></i>
-                            <p>Thank you for your booking! We'll be in touch shortly.</p>
-                        </div>
-                    </div>
-                </div>
+          <div
+            class="relative z-10 container mx-auto max-w-2xl px-4 py-12 text-center text-gray-900"
+          >
+            <!-- Prominent Call-to-Action for First-Time Customers -->
+            <div
+              class="bg-rose-500 text-white p-6 rounded-xl shadow-xl mb-12 animate-pulse-fade"
+            >
+              <h2 class="text-2xl md:text-3xl font-bold tracking-tight">
+                First Ride? Get 25% Off!
+              </h2>
+              <p class="mt-1 text-base md:text-lg font-medium">
+                Your pet's first luxury journey comes with a special welcome
+                offer.
+              </p>
             </div>
-        </div>
 
-        <!-- About Us Page -->
-        <div id="about-page" data-page-name="about" class="page hidden">
-            <section class="py-20 px-4 bg-yello-50">
-                <div class="container mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Why Choose Fuzzy Paws?</h2>
-                    <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
-                        We go above and beyond to provide a first-class experience for your pet.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                        <!-- Text Content -->
-                        <div class="space-y-6">
-                            <div class="flex items-start space-x-4">
-                                <i class="fas fa-user-tie text-rose-500 text-3xl mt-1"></i>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-gray-900">Professional Pet Chauffeurs</h3>
-                                    <p class="text-gray-600">
-                                        Our drivers are trained pet handlers who prioritize your animal's well-being.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-4">
-                                <i class="fas fa-snowflake text-rose-500 text-3xl mt-1"></i>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-gray-900">Climate-Controlled Vehicles</h3>
-                                    <p class="text-gray-600">
-                                        Ensuring a comfortable journey, no matter the weather.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-4">
-                                <i class="fas fa-shield-alt text-rose-500 text-3xl mt-1"></i>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-gray-900">Safety is Our Priority</h3>
-                                    <p class="text-gray-600">
-                                        Our vehicles are equipped with safety harnesses and secure pet carriers.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-4">
-                                <i class="fas fa-map-marked-alt text-rose-500 text-3xl mt-1"></i>
-                                <div>
-                                    <h3 class="text-xl font-semibold text-gray-900">Real-Time Tracking</h3>
-                                    <p class="text-gray-600">
-                                        Receive live updates and track your pet's journey from your phone.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Image URL - Using a high-resolution image to prevent blurriness -->
-                        <div class="rounded-xl overflow-hidden shadow-xl">
-                            <img src="https://static.semrush.com/contentshake/articles/ai-images/446d6c4f-e96f-43d8-b1de-64e697dd7747/09943f3b-4a47-4a24-ba48-40ffdfb7f3ad" onerror="this.src='https://placehold.co/600x400/fff7ed/2d2d2d?text=Happy+Dog+in+Transit'" alt="Happy pet inside a delivery vehicle" class="w-full h-80 object-cover">
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              Book Your Luxury Ride
+            </h2>
+            <p class="text-gray-700 mb-8">
+              Fill out the form below and we'll be in touch to confirm your
+              pet's reservation.
+            </p>
 
-            <!-- Testimonials Section -->
-            <section class="py-20 px-4">
-                <div class="container mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">What Our Clients Say</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <!-- Testimonial 1 -->
-                        <div class="bg-white p-8 rounded-xl shadow-xl border border-gray-200">
-                            <p class="text-gray-600 italic mb-4">
-                                "PLUTO Pet Delivery is an absolute lifesaver. My dog, Buddy, used to get so anxious in cars, but he's completely calm with their service. The driver was so gentle and caring. Highly recommend!"
-                            </p>
-                            <div class="flex items-center">
-                                <img src="https://placehold.co/50x50/f472b6/ffffff?text=JD" alt="Client's avatar" class="rounded-full mr-4">
-                                <div>
-                                    <p class="font-semibold text-gray-900">Jane Doe</p>
-                                    <p class="text-sm text-gray-500">Proud Pet Owner</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Testimonial 2 -->
-                        <div class="bg-white p-8 rounded-xl shadow-xl border border-gray-200">
-                            <p class="text-gray-600 italic mb-4">
-                                "I needed to get my cat, Luna, to the vet, and PLUTO made the process seamless. The real-time tracking was fantastic, and I felt so confident knowing she was in good hands."
-                            </p>
-                            <div class="flex items-center">
-                                <img src="https://placehold.co/50x50/f472b6/ffffff?text=MK" alt="Client's avatar" class="rounded-full mr-4">
-                                <div>
-                                    <p class="font-semibold text-gray-900">Mark K.</p>
-                                    <p class="text-sm text-gray-500">Veterinary Patient</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Testimonial 3 -->
-                        <div class="bg-white p-8 rounded-xl shadow-xl border border-gray-200">
-                            <p class="text-gray-600 italic mb-4">
-                                "The service is truly luxurious. Our two small dogs traveled in style to the airport, and the team provided updates every step of the way. It's worth every penny for the peace of mind."
-                            </p>
-                            <div class="flex items-center">
-                                <img src="https://placehold.co/50x50/f472b6/ffffff?text=LP" alt="Client's avatar" class="rounded-full mr-4">
-                                <div>
-                                    <p class="font-semibold text-gray-900">Laura P.</p>
-                                    <p class="text-sm text-gray-500">Traveler</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <div
+              id="booking-form-container"
+              class="bg-white/80 p-8 rounded-xl shadow-xl border border-gray-200 backdrop-blur-sm"
+            >
+              <form id="booking-form" class="space-y-6">
+                <div>
+                  <label
+                    for="pet-name"
+                    class="block text-sm font-medium text-gray-800 text-left"
+                    >Pet's Name</label
+                  >
+                  <input
+                    type="text"
+                    id="pet-name"
+                    name="pet-name"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50 placeholder-gray-400"
+                  />
                 </div>
-            </section>
-        </div>
-
-        <!-- Contact Page -->
-        <div id="contact-page" data-page-name="contact" class="page hidden">
-            <!-- Background for Contact Page -->
-            <div class="relative min-h-screen flex items-center justify-center p-4" style="background-image: url('https://source.unsplash.com/random/1920x1080/?contact+us+pet'); background-size: cover; background-position: center;">
-                <div class="absolute inset-0 z-0 bg-yellow-50 opacity-90"></div>
-                <div class="relative z-10 container mx-auto text-center">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Ready to Book a Ride?</h2>
-                    <p class="text-gray-600 max-w-2xl mx-auto mb-8">
-                        Contact us today to get a custom quote and experience the ultimate in pet transportation.
-                    </p>
-                    <a href="mailto:info@plutopet.com" class="inline-block bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
-                        Get a Free Quote
-                    </a>
+                <div>
+                  <label
+                    for="owner-name"
+                    class="block text-sm font-medium text-gray-800 text-left"
+                    >Owner's Name</label
+                  >
+                  <input
+                    type="text"
+                    id="owner-name"
+                    name="owner-name"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50 placeholder-gray-400"
+                  />
                 </div>
+                <div>
+                  <label
+                    for="date"
+                    class="block text-sm font-medium text-gray-800 text-left"
+                    >Desired Date</label
+                  >
+                  <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="message"
+                    class="block text-sm font-medium text-gray-800 text-left"
+                    >Additional Details</label
+                  >
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-800 focus:border-rose-400 focus:ring focus:ring-rose-400 focus:ring-opacity-50 placeholder-gray-400"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105"
+                >
+                  Book Now & Get 25% Off
+                </button>
+              </form>
+              <div
+                id="booking-success"
+                class="hidden mt-6 text-center text-green-600 font-semibold p-4 rounded-md bg-green-100 border border-green-300"
+              >
+                <i class="fas fa-check-circle text-2xl mb-2"></i>
+                <p>Thank you for your booking! We'll be in touch shortly.</p>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
+
+      <!-- About Us Page -->
+      <div id="about-page" data-page-name="about" class="page hidden">
+        <section class="py-20 px-4 bg-yello-50">
+          <div class="container mx-auto">
+            <h2
+              class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4"
+            >
+              Why Choose Fuzzy Paws?
+            </h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+              We go above and beyond to provide a first-class experience for
+              your pet.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              <!-- Text Content -->
+              <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                  <i class="fas fa-user-tie text-rose-500 text-3xl mt-1"></i>
+                  <div>
+                    <h3 class="text-xl font-semibold text-gray-900">
+                      Professional Pet Chauffeurs
+                    </h3>
+                    <p class="text-gray-600">
+                      Our drivers are trained pet handlers who prioritize your
+                      animal's well-being.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                  <i class="fas fa-snowflake text-rose-500 text-3xl mt-1"></i>
+                  <div>
+                    <h3 class="text-xl font-semibold text-gray-900">
+                      Climate-Controlled Vehicles
+                    </h3>
+                    <p class="text-gray-600">
+                      Ensuring a comfortable journey, no matter the weather.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                  <i class="fas fa-shield-alt text-rose-500 text-3xl mt-1"></i>
+                  <div>
+                    <h3 class="text-xl font-semibold text-gray-900">
+                      Safety is Our Priority
+                    </h3>
+                    <p class="text-gray-600">
+                      Our vehicles are equipped with safety harnesses and secure
+                      pet carriers.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                  <i
+                    class="fas fa-map-marked-alt text-rose-500 text-3xl mt-1"
+                  ></i>
+                  <div>
+                    <h3 class="text-xl font-semibold text-gray-900">
+                      Real-Time Tracking
+                    </h3>
+                    <p class="text-gray-600">
+                      Receive live updates and track your pet's journey from
+                      your phone.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Image URL - Using a high-resolution image to prevent blurriness -->
+              <div class="rounded-xl overflow-hidden shadow-xl">
+                <img
+                  src="https://static.semrush.com/contentshake/articles/ai-images/446d6c4f-e96f-43d8-b1de-64e697dd7747/09943f3b-4a47-4a24-ba48-40ffdfb7f3ad"
+                  onerror="this.src='https://placehold.co/600x400/fff7ed/2d2d2d?text=Happy+Dog+in+Transit'"
+                  alt="Happy pet inside a delivery vehicle"
+                  class="w-full h-80 object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 px-4">
+          <div class="container mx-auto">
+            <h2
+              class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12"
+            >
+              What Our Clients Say
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Testimonial 1 -->
+              <div
+                class="bg-white p-8 rounded-xl shadow-xl border border-gray-200"
+              >
+                <p class="text-gray-600 italic mb-4">
+                  "PLUTO Pet Delivery is an absolute lifesaver. My dog, Buddy,
+                  used to get so anxious in cars, but he's completely calm with
+                  their service. The driver was so gentle and caring. Highly
+                  recommend!"
+                </p>
+                <div class="flex items-center">
+                  <img
+                    src="https://placehold.co/50x50/f472b6/ffffff?text=JD"
+                    alt="Client's avatar"
+                    class="rounded-full mr-4"
+                  />
+                  <div>
+                    <p class="font-semibold text-gray-900">Jane Doe</p>
+                    <p class="text-sm text-gray-500">Proud Pet Owner</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Testimonial 2 -->
+              <div
+                class="bg-white p-8 rounded-xl shadow-xl border border-gray-200"
+              >
+                <p class="text-gray-600 italic mb-4">
+                  "I needed to get my cat, Luna, to the vet, and PLUTO made the
+                  process seamless. The real-time tracking was fantastic, and I
+                  felt so confident knowing she was in good hands."
+                </p>
+                <div class="flex items-center">
+                  <img
+                    src="https://placehold.co/50x50/f472b6/ffffff?text=MK"
+                    alt="Client's avatar"
+                    class="rounded-full mr-4"
+                  />
+                  <div>
+                    <p class="font-semibold text-gray-900">Mark K.</p>
+                    <p class="text-sm text-gray-500">Veterinary Patient</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Testimonial 3 -->
+              <div
+                class="bg-white p-8 rounded-xl shadow-xl border border-gray-200"
+              >
+                <p class="text-gray-600 italic mb-4">
+                  "The service is truly luxurious. Our two small dogs traveled
+                  in style to the airport, and the team provided updates every
+                  step of the way. It's worth every penny for the peace of
+                  mind."
+                </p>
+                <div class="flex items-center">
+                  <img
+                    src="https://placehold.co/50x50/f472b6/ffffff?text=LP"
+                    alt="Client's avatar"
+                    class="rounded-full mr-4"
+                  />
+                  <div>
+                    <p class="font-semibold text-gray-900">Laura P.</p>
+                    <p class="text-sm text-gray-500">Traveler</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Contact Page -->
+      <div id="contact-page" data-page-name="contact" class="page hidden">
+        <!-- Background for Contact Page -->
+        <div
+          class="relative min-h-screen flex items-center justify-center p-4"
+          style="
+            background-image: url('https://source.unsplash.com/random/1920x1080/?contact+us+pet');
+            background-size: cover;
+            background-position: center;
+          "
+        >
+          <div class="absolute inset-0 z-0 bg-yellow-50 opacity-90"></div>
+          <div class="relative z-10 container mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Ready to Book a Ride?
+            </h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+              Contact us today to get a custom quote and experience the ultimate
+              in pet transportation.
+            </p>
+            <a
+              href="mailto:info@plutopet.com"
+              class="inline-block bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105"
+            >
+              Get a Free Quote
+            </a>
+          </div>
+        </div>
+      </div>
     </main>
 
     <!-- Footer -->
     <footer class="bg-yellow-50 py-8 px-4 border-t border-gray-200">
-        <div class="container mx-auto text-center text-gray-500">
-            <p class="mb-4">&copy; 2025 PLUTO Pet Delivery. All Rights Reserved.</p>
-            <div class="flex justify-center space-x-6">
-                <a href="#" class="text-gray-600 hover:text-rose-500 transition duration-300" aria-label="Facebook">
-                    <i class="fab fa-facebook-f text-xl"></i>
-                </a>
-                <a href="#" class="text-gray-600 hover:text-rose-500 transition duration-300" aria-label="Instagram">
-                    <i class="fab fa-instagram text-xl"></i>
-                </a>
-                <a href="#" class="text-gray-600 hover:text-rose-500 transition duration-300" aria-label="Twitter">
-                    <i class="fab fa-twitter text-xl"></i>
-                </a>
-                <a href="#" class="text-gray-600 hover:text-rose-500 transition duration-300" aria-label="TikTok">
-                    <i class="fab fa-tiktok text-xl"></i>
-                </a>
-            </div>
+      <div class="container mx-auto text-center text-gray-500">
+        <p class="mb-4">&copy; 2025 PLUTO Pet Delivery. All Rights Reserved.</p>
+        <div class="flex justify-center space-x-6">
+          <a
+            href="#"
+            class="text-gray-600 hover:text-rose-500 transition duration-300"
+            aria-label="Facebook"
+          >
+            <i class="fab fa-facebook-f text-xl"></i>
+          </a>
+          <a
+            href="#"
+            class="text-gray-600 hover:text-rose-500 transition duration-300"
+            aria-label="Instagram"
+          >
+            <i class="fab fa-instagram text-xl"></i>
+          </a>
+          <a
+            href="#"
+            class="text-gray-600 hover:text-rose-500 transition duration-300"
+            aria-label="Twitter"
+          >
+            <i class="fab fa-twitter text-xl"></i>
+          </a>
+          <a
+            href="#"
+            class="text-gray-600 hover:text-rose-500 transition duration-300"
+            aria-label="TikTok"
+          >
+            <i class="fab fa-tiktok text-xl"></i>
+          </a>
         </div>
+      </div>
     </footer>
 
     <!-- JavaScript for Page Navigation and Form Handling -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const navLinks = document.querySelectorAll('.nav-link');
-            const pages = document.querySelectorAll('.page');
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const closeMenuButton = document.getElementById('close-menu-button');
-            const bookingForm = document.getElementById('booking-form');
-            const bookingSuccess = document.getElementById('booking-success');
-            const bookingFormContainer = document.getElementById('booking-form-container');
+      document.addEventListener("DOMContentLoaded", () => {
+        const navLinks = document.querySelectorAll(".nav-link");
+        const pages = document.querySelectorAll(".page");
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const closeMenuButton = document.getElementById("close-menu-button");
+        const bookingForm = document.getElementById("booking-form");
+        const bookingSuccess = document.getElementById("booking-success");
+        const bookingFormContainer = document.getElementById(
+          "booking-form-container"
+        );
 
-            // Show a specific page and hide all others
-            function showPage(pageId) {
-                pages.forEach(page => {
-                    page.classList.add('hidden');
-                });
-                document.getElementById(pageId).classList.remove('hidden');
+        // Show a specific page and hide all others
+        function showPage(pageId) {
+          pages.forEach((page) => {
+            page.classList.add("hidden");
+          });
+          document.getElementById(pageId).classList.remove("hidden");
+        }
+
+        // Handle navigation clicks
+        navLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const pageName = link.dataset.page;
+            if (pageName === "home-services") {
+              // Smooth scroll to the services section
+              document
+                .getElementById("home-services-section")
+                .scrollIntoView({ behavior: "smooth" });
+            } else {
+              showPage(pageName + "-page");
             }
-
-            // Handle navigation clicks
-            navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const pageName = link.dataset.page;
-                    if (pageName === 'home-services') {
-                        // Smooth scroll to the services section
-                        document.getElementById('home-services-section').scrollIntoView({ behavior: 'smooth' });
-                    } else {
-                        showPage(pageName + '-page');
-                    }
-                    // Close mobile menu if open
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-
-            // Handle booking form submission
-            bookingForm.addEventListener('submit', (e) => {
-                e.preventDefault(); // Prevent the default form submission
-                
-                // You would normally send data to a server here.
-                // For this example, we'll just show a success message.
-                
-                bookingForm.reset(); // Reset the form fields
-                bookingFormContainer.classList.add('hidden');
-                bookingSuccess.classList.remove('hidden');
-
-                // Optional: Hide the success message after a few seconds
-                setTimeout(() => {
-                    bookingSuccess.classList.add('hidden');
-                    bookingFormContainer.classList.remove('hidden');
-                }, 5000); // Hides after 5 seconds
-            });
-
-            // Initial page load
-            showPage('home-page');
-
-            // Handle mobile menu toggle
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.remove('hidden');
-            });
-
-            closeMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
+            // Close mobile menu if open
+            mobileMenu.classList.add("hidden");
+          });
         });
-    </script>
 
-</body>
+        // Handle booking form submission
+        bookingForm.addEventListener("submit", (e) => {
+          e.preventDefault(); // Prevent the default form submission
+
+          // You would normally send data to a server here.
+          // For this example, we'll just show a success message.
+
+          bookingForm.reset(); // Reset the form fields
+          bookingFormContainer.classList.add("hidden");
+          bookingSuccess.classList.remove("hidden");
+
+          // Optional: Hide the success message after a few seconds
+          setTimeout(() => {
+            bookingSuccess.classList.add("hidden");
+            bookingFormContainer.classList.remove("hidden");
+          }, 5000); // Hides after 5 seconds
+        });
+
+        // Initial page load
+        showPage("home-page");
+
+        // Handle mobile menu toggle
+        mobileMenuButton.addEventListener("click", () => {
+          mobileMenu.classList.remove("hidden");
+        });
+
+        closeMenuButton.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+        });
+      });
+    </script>
+  </body>
 </html>
